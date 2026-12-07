@@ -93,6 +93,9 @@ const Navbar = () => {
                   </span>
                   <Link to={roleHome}>My Dashboard</Link>
                   <Link to="/orders">My Orders</Link>
+                  {user?.role === 'shop_owner' && (
+                    <Link to="/dashboard/shop/finance">Finance & Reports</Link>
+                  )}
                   <button className="menu-logout" onClick={() => { logout(); navigate('/'); }}>
                     Logout
                   </button>
