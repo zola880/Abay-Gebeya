@@ -43,12 +43,19 @@ const CheckoutPage = () => {
       };
 
       const response = await checkoutService.createCheckout(payload);
+      const checkoutId = response.data.checkout._id;
       
-      // Clear cart on success
       clearCart();
-      
-      // Redirect to success page or order history
-      navigate('/orders', { state: { message: 'Order placed successfully!' } });
+
+      // NEW LOGIC: Handle Chapa Redirect vs COD
+      if (paymentMethod === 'chapa') {
+        const payRes = await paymentService.initialize(checkoutId);
+        // Redirect the user's browser to Chapa's secure payment page
+        window.location.href = payRes.data.checkoutUrl; 
+      } else {
+        // Cash on Delivery just goes to order history
+        navigate('/orders', { state: { message: 'Order placed successfully! Pay on delivery.' } });
+      }
       
     } catch (err) {
       alert(err.response?.data?.message || 'Checkout failed. Please try again.');
@@ -56,7 +63,6 @@ const CheckoutPage = () => {
       setLoading(false);
     }
   };
-
   if (cartItems.length === 0) {
     navigate('/cart');
     return null;

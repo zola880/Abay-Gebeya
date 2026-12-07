@@ -59,6 +59,7 @@ function App() {
         {/* Admin */}
         <Route path="/dashboard/admin" element={<ProtectedRoute allowedRoles={['admin']}><AdminDashboard /></ProtectedRoute>} />
         <Route path="/dashboard/admin/deliveries" element={<ProtectedRoute allowedRoles={['admin']}><AdminDeliveries /></ProtectedRoute>} />
+        <Route path="/payment/result" element={<ProtectedRoute><PaymentResult /></ProtectedRoute>} />
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
