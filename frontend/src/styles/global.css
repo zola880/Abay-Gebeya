@@ -1,5 +1,5 @@
 /* frontend/src/styles/global.css */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap');
 
 *,
 *::before,
@@ -20,7 +20,6 @@ body {
   color: var(--color-text-primary);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
 }
 
@@ -50,16 +49,11 @@ input, textarea, select {
   font-size: var(--fs-base);
 }
 
-img {
-  max-width: 100%;
-  display: block;
-}
+img { max-width: 100%; display: block; }
+ul, ol { list-style: none; }
 
-ul, ol {
-  list-style: none;
-}
+section { scroll-margin-top: 90px; }
 
-/* Utility Classes */
 .container {
   width: 100%;
   max-width: 1280px;
@@ -69,14 +63,4 @@ ul, ol {
 
 .text-center { text-align: center; }
 .text-gold { color: var(--color-accent-gold); }
-.text-muted { color: var(--color-text-muted); }
-
-.mt-1 { margin-top: var(--spacing-xs); }
-.mt-2 { margin-top: var(--spacing-sm); }
-.mt-3 { margin-top: var(--spacing-md); }
-.mt-4 { margin-top: var(--spacing-lg); }
-
-.mb-1 { margin-bottom: var(--spacing-xs); }
-.mb-2 { margin-bottom: var(--spacing-sm); }
-.mb-3 { margin-bottom: var(--spacing-md); }
-.mb-4 { margin-bottom: var(--spacing-lg); }
+.text-muted, .muted { color: var(--color-text-muted); }

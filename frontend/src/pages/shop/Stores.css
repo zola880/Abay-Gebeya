@@ -1,0 +1,87 @@
+/* frontend/src/pages/shop/Stores.css */
+.stores-page { padding: var(--spacing-2xl) 0; min-height: 70vh; }
+
+.stores-head { margin-bottom: var(--spacing-xl); }
+.stores-head h1 { font-size: var(--fs-3xl); }
+.stores-head p { color: var(--color-text-muted); }
+
+.stores-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.store-card {
+  background: var(--color-bg-white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: flex-start;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+  position: relative;
+}
+
+.store-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+}
+
+.store-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-text-primary);
+  color: var(--color-accent-gold);
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.store-info h4 { font-size: var(--fs-lg); }
+
+.store-cat {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--color-accent-gold-hover);
+  background: var(--color-accent-gold-light);
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-full);
+  margin: 0.25rem 0 0.5rem;
+}
+
+.store-info p { font-size: var(--fs-sm); color: var(--color-text-secondary); margin-bottom: 0.6rem; }
+
+.store-meta {
+  display: flex;
+  gap: var(--spacing-md);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.store-meta span:first-child { color: var(--color-accent-gold-hover); font-weight: 600; }
+
+.store-arrow {
+  position: absolute;
+  right: var(--spacing-md);
+  bottom: var(--spacing-md);
+  color: var(--color-text-muted);
+}
+
+.stores-empty { text-align: center; padding: var(--spacing-2xl); }
+
+.stores-cta {
+  display: inline-block;
+  margin-top: var(--spacing-md);
+  background: var(--color-accent-gold);
+  color: #fff;
+  padding: 0.7rem 1.6rem;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+}

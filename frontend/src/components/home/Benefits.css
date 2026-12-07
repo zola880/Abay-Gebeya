@@ -1,0 +1,44 @@
+/* frontend/src/components/home/Benefits.css */
+.benefits-section {
+  padding: var(--spacing-2xl) 0;
+  background: var(--color-bg-white);
+}
+
+.benefits-head { text-align: center; margin-bottom: var(--spacing-xl); }
+.benefits-head h2 { font-size: var(--fs-3xl); }
+.benefits-head p { color: var(--color-text-muted); }
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.benefit-card {
+  background: var(--color-bg-primary);
+  border: 1px solid rgba(26, 26, 26, 0.05);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  transition: all var(--transition-base);
+}
+
+.benefit-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(201, 162, 39, 0.35);
+}
+
+.benefit-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--color-accent-gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.benefit-card h4 { font-size: var(--fs-lg); margin-bottom: var(--spacing-sm); }
+.benefit-card p { font-size: var(--fs-sm); color: var(--color-text-secondary); }

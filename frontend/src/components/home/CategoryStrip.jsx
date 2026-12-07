@@ -23,28 +23,38 @@ const CategoryStrip = () => {
   }, []);
 
   return (
-    <section className="category-strip">
+    <div className="category-wrap">
       <div className="container">
-        <div className="category-header">
-          <h3>Shop by Category</h3>
-          <p>Find what you need in Bahir Dar</p>
-        </div>
-        <div className="category-grid">
-          {loading ? (
-            <p className="text-muted">Loading categories...</p>
-          ) : categories.length === 0 ? (
-            <p className="text-muted">No categories available yet.</p>
-          ) : (
-            categories.map((cat) => (
-              <Link to={`/shop?category=${cat._id}`} key={cat._id} className="category-card">
-                <div className="cat-icon">{cat.icon || '📦'}</div>
-                <span>{cat.name}</span>
-              </Link>
-            ))
-          )}
-        </div>
+        <section className="category-strip">
+          <div className="category-header">
+            <span className="cat-grid-icon">▦</span>
+            <div>
+              <h3>Shop by Category</h3>
+              <p>Find what you need</p>
+            </div>
+          </div>
+
+          <div className="category-grid">
+            {loading ? (
+              <p className="text-muted">Loading categories...</p>
+            ) : categories.length === 0 ? (
+              <p className="text-muted">No categories available yet.</p>
+            ) : (
+              categories.slice(0, 6).map((cat, i) => (
+                <Link to={`/shop?category=${cat._id}`} key={cat._id} className="category-card">
+                  <span className={`cat-tile tile-${i % 6}`}>{cat.icon || '📦'}</span>
+                  <span className="cat-name">{cat.name}</span>
+                </Link>
+              ))
+            )}
+            <Link to="/shop" className="category-card more-card">
+              <span className="cat-tile tile-more">▦</span>
+              <span className="cat-name">More Categories →</span>
+            </Link>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
   );
 };
 

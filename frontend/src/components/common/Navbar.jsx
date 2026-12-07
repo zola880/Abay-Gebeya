@@ -1,5 +1,6 @@
 // frontend/src/components/common/Navbar.jsx
-import { Link, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
 import './Navbar.css';
@@ -8,63 +9,102 @@ const Navbar = () => {
   const { cartCount } = useCart();
   const { isAuthenticated, user, logout } = useAuth();
   const navigate = useNavigate();
+  const [search, setSearch] = useState('');
+  const [bizOpen, setBizOpen] = useState(false);
+  const [userOpen, setUserOpen] = useState(false);
 
-  const handleLogout = () => {
-    logout();
-    navigate('/');
+  const submitSearch = (e) => {
+    e.preventDefault();
+    if (search.trim()) navigate(`/shop?search=${encodeURIComponent(search.trim())}`);
   };
 
+  const roleHome =
+    user?.role === 'shop_owner' ? '/dashboard/shop' :
+    user?.role === 'admin' ? '/dashboard/admin' :
+    user?.role === 'delivery_employee' ? '/dashboard/courier' : '/orders';
+
   return (
-    <nav className="navbar">
+    <header className="navbar">
       <div className="navbar-container">
-        <Link to="/" className="navbar-logo">ABAY GEBEYA</Link>
+        <Link to="/" className="navbar-brand">
+          <span className="brand-mark">AG</span>
+          <span className="brand-text">
+            <strong>ABAY GEBEYA</strong>
+            <small>Shop • Manage • Grow</small>
+          </span>
+        </Link>
 
-        <div className="navbar-links">
-          <Link to="/">Home</Link>
-          <Link to="/shop">Shop</Link>
+        <nav className="navbar-links">
+          <NavLink to="/" end>Home</NavLink>
+          <NavLink to="/shop">Shop</NavLink>
+          <NavLink to="/stores">Stores</NavLink>
+          <div
+            className="nav-dropdown"
+            onMouseEnter={() => setBizOpen(true)}
+            onMouseLeave={() => setBizOpen(false)}
+          >
+            <button className="nav-dropdown-toggle">For Businesses ▾</button>
+            {bizOpen && (
+              <div className="nav-dropdown-menu">
+                <Link to="/register">Open a Shop</Link>
+                <Link to="/dashboard/shop">Shop Owner Dashboard</Link>
+                <Link to="/dashboard/courier">Become a Courier</Link>
+              </div>
+            )}
+          </div>
+          <a href="/#benefits">About</a>
+          <a href="/#footer">Contact</a>
+        </nav>
 
-          {isAuthenticated && user?.role === 'customer' && (
-            <Link to="/orders">My Orders</Link>
-          )}
-
-          {isAuthenticated && user?.role === 'shop_owner' && (
-            <>
-              <Link to="/dashboard/shop">Dashboard</Link>
-              <Link to="/dashboard/shop/products">Products</Link>
-              <Link to="/dashboard/shop/orders">Orders</Link>
-              <Link to="/dashboard/shop/delivery">Delivery</Link>
-            </>
-          )}
-
-          {isAuthenticated && user?.role === 'delivery_employee' && (
-            <Link to="/dashboard/courier">My Deliveries</Link>
-          )}
-
-          {isAuthenticated && user?.role === 'admin' && (
-            <>
-              <Link to="/dashboard/admin">Admin</Link>
-              <Link to="/dashboard/admin/deliveries">Deliveries</Link>
-            </>
-          )}
-        </div>
+        <form className="navbar-search" onSubmit={submitSearch}>
+          <span className="search-icon">⌕</span>
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search products, shops..."
+          />
+        </form>
 
         <div className="navbar-actions">
-          <Link to="/cart" className="cart-icon">
+          <button className="loc-pill" title="ABAY GEBEYA serves Bahir Dar city only">
+            <span className="loc-pin">📍</span> Bahir Dar <span className="chev">▾</span>
+          </button>
+
+          <button className="icon-btn" title="Wishlist (coming soon)">♥</button>
+
+          <Link to="/cart" className="icon-btn cart-btn">
             🛒
             {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
           </Link>
 
           {isAuthenticated ? (
-            <div className="user-menu">
-              <span className="user-name">{user?.name}</span>
-              <button onClick={handleLogout} className="logout-btn">Logout</button>
+            <div
+              className="nav-dropdown"
+              onMouseEnter={() => setUserOpen(true)}
+              onMouseLeave={() => setUserOpen(false)}
+            >
+              <button className="avatar-btn">
+                {user?.name?.charAt(0)?.toUpperCase()}
+              </button>
+              {userOpen && (
+                <div className="nav-dropdown-menu right">
+                  <span className="menu-label">
+                    {user?.name} · {(user?.role || '').replace('_', ' ')}
+                  </span>
+                  <Link to={roleHome}>My Dashboard</Link>
+                  <Link to="/orders">My Orders</Link>
+                  <button className="menu-logout" onClick={() => { logout(); navigate('/'); }}>
+                    Logout
+                  </button>
+                </div>
+              )}
             </div>
           ) : (
-            <Link to="/login" className="login-btn">Login</Link>
+            <Link to="/login" className="login-pill">Login</Link>
           )}
         </div>
       </div>
-    </nav>
+    </header>
   );
 };
 

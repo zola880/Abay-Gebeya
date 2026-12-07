@@ -1,8 +1,4 @@
 /* frontend/src/pages/Home.css */
-.home-footer {
-  background: var(--color-text-primary);
-  color: var(--color-bg-primary);
-  padding: var(--spacing-xl) 0;
-  text-align: center;
-  margin-top: var(--spacing-2xl);
+.home-page {
+  background: var(--color-bg-primary);
 }

@@ -1,0 +1,106 @@
+/* frontend/src/components/home/FeaturedShops.css */
+.featured-shops { padding: var(--spacing-2xl) 0; }
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: var(--spacing-xl);
+}
+
+.section-head h2 { font-size: var(--fs-3xl); }
+.section-head p { color: var(--color-text-muted); font-size: var(--fs-sm); }
+
+.view-all {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+.view-all:hover { color: var(--color-accent-gold-hover); }
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.featured-card {
+  background: var(--color-bg-white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+}
+
+.featured-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+}
+
+.featured-cover {
+  height: 130px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover-0 { background: linear-gradient(135deg, #DCE6F5, #B9CCE8); }
+.cover-1 { background: linear-gradient(135deg, #E4E4E6, #C4C4C9); }
+.cover-2 { background: linear-gradient(135deg, #EFE6DA, #D8C6AC); }
+.cover-3 { background: linear-gradient(135deg, #F5DFE6, #E4BCC9); }
+
+.cover-emoji { font-size: 2.6rem; opacity: 0.9; }
+
+.featured-logo {
+  position: absolute;
+  left: var(--spacing-md);
+  bottom: -22px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--color-text-primary);
+  color: var(--color-accent-gold);
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--color-bg-white);
+}
+
+.featured-body {
+  padding: var(--spacing-lg) var(--spacing-md) var(--spacing-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.featured-info h4 { font-size: var(--fs-base); margin-bottom: 2px; }
+
+.featured-rating {
+  font-size: var(--fs-sm);
+  color: var(--color-accent-gold-hover);
+  font-weight: 600;
+}
+
+.featured-rating .muted { font-weight: 400; }
+
+.featured-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-bg-white);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-primary);
+  transition: all var(--transition-fast);
+}
+
+.featured-card:hover .featured-arrow {
+  background: var(--color-accent-gold);
+  color: #fff;
+}
