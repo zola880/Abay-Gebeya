@@ -1,0 +1,93 @@
+/* frontend/src/dashboard/admin/AdminDashboard.css */
+.admin-dashboard-container {
+  min-height: 100vh;
+  background-color: var(--color-bg-secondary);
+  padding: var(--spacing-xl);
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-xl);
+  background: var(--color-bg-white);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-filters {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.admin-filters button {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid #E0E0E0;
+  background: transparent;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.admin-filters button.active {
+  background: var(--color-accent-gold);
+  color: white;
+  border-color: var(--color-accent-gold);
+}
+
+.shops-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.admin-shop-card {
+  background: var(--color-bg-white);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.shop-info h3 {
+  font-family: var(--font-serif);
+  margin-bottom: var(--spacing-xs);
+}
+
+.shop-category {
+  color: var(--color-accent-gold);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+}
+
+.shop-owner, .shop-address {
+  font-size: var(--fs-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.shop-desc {
+  margin-top: var(--spacing-sm);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.shop-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-lg);
+  border-top: 1px solid #EEE;
+  padding-top: var(--spacing-md);
+}
+
+.status-indicator {
+  margin-top: var(--spacing-lg);
+  text-align: right;
+  font-weight: 600;
+  text-transform: capitalize;
+}

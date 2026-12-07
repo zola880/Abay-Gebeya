@@ -1,0 +1,28 @@
+/* frontend/src/components/home/RecommendedProducts.css */
+.recommended-section {
+  padding: var(--spacing-2xl) 0;
+  background: var(--color-bg-primary);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: var(--spacing-xl);
+}
+
+.section-header h2 {
+  font-size: var(--fs-2xl);
+}
+
+.view-all {
+  color: var(--color-accent-gold);
+  font-weight: 500;
+  font-size: var(--fs-sm);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: var(--spacing-lg);
+}

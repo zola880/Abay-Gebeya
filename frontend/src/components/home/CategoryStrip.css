@@ -1,0 +1,56 @@
+/* frontend/src/components/home/CategoryStrip.css */
+.category-strip {
+  padding: var(--spacing-2xl) 0;
+  background: var(--color-bg-white);
+}
+
+.category-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.category-header h3 {
+  font-size: var(--fs-2xl);
+  margin-bottom: var(--spacing-xs);
+}
+
+.category-grid {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-lg);
+  flex-wrap: wrap;
+}
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-base);
+  min-width: 120px;
+}
+
+.category-card:hover {
+  background: var(--color-bg-primary);
+  transform: translateY(-2px);
+}
+
+.cat-icon {
+  font-size: 2rem;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-accent-gold-light);
+  border-radius: 50%;
+  color: var(--color-accent-gold);
+}
+
+.category-card span {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--color-text-primary);
+}

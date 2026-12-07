@@ -1,15 +1,68 @@
 // frontend/src/App.jsx
 import { Routes, Route, Navigate } from 'react-router-dom';
+import Navbar from './components/common/Navbar';
+import Login from './pages/auth/Login';
+import Register from './pages/auth/Register';
+import Home from './pages/Home';
+import ShopList from './pages/shop/ShopList';
+import ShopDetail from './pages/shop/ShopDetail';
+import ProductDetail from './pages/product/ProductDetail';
+import CartPage from './pages/cart/CartPage';
+import CheckoutPage from './pages/checkout/CheckoutPage';
+import OrderHistory from './pages/orders/OrderHistory';
+import ShopDashboard from './dashboard/shop/ShopDashboard';
+import ShopProducts from './dashboard/shop/ShopProducts';
+import ShopOrders from './dashboard/shop/ShopOrders';
+import ShopDelivery from './dashboard/shop/ShopDelivery';
+import CourierDashboard from './dashboard/delivery/CourierDashboard';
+import AdminDashboard from './dashboard/admin/AdminDashboard';
+import AdminDeliveries from './dashboard/admin/AdminDeliveries';
+import { useAuth } from './context/AuthContext';
+
+const ProtectedRoute = ({ children, allowedRoles }) => {
+  const { isAuthenticated, user, loading } = useAuth();
+  if (loading) return <div style={{ padding: '2rem' }}>Loading...</div>;
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  if (allowedRoles && !allowedRoles.includes(user.role)) {
+    return <div style={{ padding: '2rem', color: 'red' }}>Access Denied</div>;
+  }
+  return children;
+};
 
 function App() {
   return (
-    <Routes>
-      {/* Temporary redirect to a placeholder home route until we build Home.jsx */}
-      <Route path="/" element={<div style={{ padding: '2rem', fontFamily: 'var(--font-serif)' }}>ABAY GEBEYA - Setup Complete!</div>} />
-      
-      {/* Catch-all route */}
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <>
+      <Navbar />
+      <Routes>
+        {/* Public */}
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/shop" element={<ShopList />} />
+        <Route path="/shop/:id" element={<ShopDetail />} />
+        <Route path="/product/:id" element={<ProductDetail />} />
+        <Route path="/cart" element={<CartPage />} />
+
+        {/* Any logged-in user */}
+        <Route path="/checkout" element={<ProtectedRoute><CheckoutPage /></ProtectedRoute>} />
+        <Route path="/orders" element={<ProtectedRoute><OrderHistory /></ProtectedRoute>} />
+
+        {/* Shop Owner */}
+        <Route path="/dashboard/shop" element={<ProtectedRoute allowedRoles={['shop_owner']}><ShopDashboard /></ProtectedRoute>} />
+        <Route path="/dashboard/shop/products" element={<ProtectedRoute allowedRoles={['shop_owner']}><ShopProducts /></ProtectedRoute>} />
+        <Route path="/dashboard/shop/orders" element={<ProtectedRoute allowedRoles={['shop_owner']}><ShopOrders /></ProtectedRoute>} />
+        <Route path="/dashboard/shop/delivery" element={<ProtectedRoute allowedRoles={['shop_owner']}><ShopDelivery /></ProtectedRoute>} />
+
+        {/* Delivery Employee (shop employee or platform courier) */}
+        <Route path="/dashboard/courier" element={<ProtectedRoute allowedRoles={['delivery_employee']}><CourierDashboard /></ProtectedRoute>} />
+
+        {/* Admin */}
+        <Route path="/dashboard/admin" element={<ProtectedRoute allowedRoles={['admin']}><AdminDashboard /></ProtectedRoute>} />
+        <Route path="/dashboard/admin/deliveries" element={<ProtectedRoute allowedRoles={['admin']}><AdminDeliveries /></ProtectedRoute>} />
+
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </>
   );
 }
 

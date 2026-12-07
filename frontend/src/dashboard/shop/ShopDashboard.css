@@ -1,0 +1,80 @@
+/* frontend/src/dashboard/shop/ShopDashboard.css */
+.shop-dashboard-container {
+  min-height: 100vh;
+  background-color: var(--color-bg-primary);
+  padding: var(--spacing-xl);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.shop-card, .shop-status-card {
+  background: var(--color-bg-white);
+  padding: var(--spacing-2xl);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  width: 100%;
+  max-width: 600px;
+}
+
+.shop-form {
+  margin-top: var(--spacing-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-lg);
+}
+
+.shop-form textarea {
+  padding: 0.75rem;
+  border: 1px solid #E0E0E0;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  resize: vertical;
+}
+
+.shop-form select {
+  padding: 0.75rem;
+  border: 1px solid #E0E0E0;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-white);
+}
+
+.shop-status-card {
+  text-align: center;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  margin: var(--spacing-md) 0;
+  text-transform: uppercase;
+}
+
+.status-pending { background: #FFF3CD; color: #856404; }
+.status-approved { background: #D4EDDA; color: #155724; }
+.status-rejected { background: #F8D7DA; color: #721C24; }
+
+.status-message {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-md);
+}
+
+.status-message.error { border-left: 4px solid var(--color-error); }
+.status-message.success { border-left: 4px solid var(--color-success); }
+
+.reason {
+  font-style: italic;
+  color: var(--color-text-secondary);
+  margin: var(--spacing-sm) 0 var(--spacing-lg);
+}

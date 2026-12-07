@@ -1,0 +1,93 @@
+/* frontend/src/dashboard/admin/AdminDeliveries.css */
+.admin-deliveries-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--spacing-xl);
+}
+
+.admin-del-section {
+  background: var(--color-bg-white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-del-section h3 { margin-bottom: var(--spacing-md); }
+
+.pending-card {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+  border: 1px solid #EEE;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.pending-info {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--fs-sm);
+  gap: 2px;
+}
+
+.pending-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+}
+
+.pending-actions select {
+  padding: 0.5rem;
+  border: 1px solid #DDD;
+  border-radius: var(--radius-md);
+}
+
+.courier-chips {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+  margin-bottom: var(--spacing-md);
+}
+
+.courier-chip {
+  background: var(--color-accent-gold-light);
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-full);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.courier-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--spacing-sm);
+}
+
+.courier-form input {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #DDD;
+  border-radius: var(--radius-md);
+}
+
+.admin-del-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+.admin-del-table th, .admin-del-table td {
+  padding: 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid #EEE;
+}
+
+.admin-del-table th { background: var(--color-bg-primary); }
+
+.status-cell {
+  text-transform: capitalize;
+  color: var(--color-accent-gold-hover);
+  font-weight: 600;
+}

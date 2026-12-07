@@ -1,0 +1,65 @@
+/* frontend/src/pages/shop/ShopDetail.css */
+.shopdetail-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--spacing-xl) var(--spacing-lg);
+}
+
+.shopdetail-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  background: var(--color-bg-white);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.shop-logo-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--color-text-primary);
+  color: var(--color-accent-gold);
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.shop-cat {
+  color: var(--color-accent-gold);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+
+.shop-addr {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.shop-rating {
+  margin-left: auto;
+  font-size: var(--fs-lg);
+  color: var(--color-accent-gold);
+  font-weight: 700;
+}
+
+.shop-desc {
+  margin: var(--spacing-lg) 0;
+  color: var(--color-text-secondary);
+  max-width: 800px;
+}
+
+.products-title {
+  margin: var(--spacing-xl) 0 var(--spacing-lg);
+  font-size: var(--fs-2xl);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--spacing-lg);
+}

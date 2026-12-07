@@ -1,0 +1,105 @@
+/* frontend/src/pages/orders/OrderHistory.css */
+.orders-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--spacing-xl);
+}
+
+.success-banner {
+  background: #D4EDDA;
+  color: #155724;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-xl);
+  text-align: center;
+}
+
+.checkout-card {
+  background: var(--color-bg-white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.checkout-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+  border-bottom: 1px solid #EEE;
+  padding-bottom: var(--spacing-sm);
+}
+
+.checkout-id {
+  font-family: monospace;
+  color: var(--color-text-muted);
+}
+
+.checkout-orders {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: var(--spacing-sm);
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-md);
+}
+
+.order-shop {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.order-status {
+  font-size: var(--fs-xs);
+  text-transform: capitalize;
+  color: var(--color-accent-gold);
+  font-weight: 600;
+}
+
+.delivery-line {
+  font-size: var(--fs-xs);
+  color: var(--color-text-secondary);
+}
+
+.otp-box {
+  margin-top: 4px;
+  background: var(--color-accent-gold-light);
+  border: 1px dashed var(--color-accent-gold);
+  color: var(--color-accent-gold-hover);
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-xs);
+}
+
+.otp-box strong {
+  letter-spacing: 3px;
+  font-size: var(--fs-sm);
+}
+
+.order-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--fs-sm);
+  text-align: right;
+}
+
+.order-total { font-weight: 600; }
+
+.checkout-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--spacing-md);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.status-paid { color: var(--color-success); }
+.status-pending { color: var(--color-warning); }

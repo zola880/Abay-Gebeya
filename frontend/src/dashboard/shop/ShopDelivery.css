@@ -1,0 +1,101 @@
+/* frontend/src/dashboard/shop/ShopDelivery.css */
+.shop-delivery-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--spacing-xl);
+}
+
+.delivery-section {
+  background: var(--color-bg-white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.delivery-section h3 {
+  margin-bottom: var(--spacing-md);
+  font-size: var(--fs-lg);
+}
+
+.delivery-setup-card {
+  border: 1px solid #EEE;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+  flex-wrap: wrap;
+}
+
+.setup-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--fs-sm);
+}
+
+.setup-controls {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.setup-controls select {
+  padding: 0.5rem;
+  border: 1px solid #DDD;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-white);
+}
+
+.employees-list {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+  margin-bottom: var(--spacing-md);
+}
+
+.employee-chip {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-accent-gold-light);
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-full);
+  font-size: var(--fs-xs);
+}
+
+.employee-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--spacing-sm);
+}
+
+.employee-form input {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #DDD;
+  border-radius: var(--radius-md);
+}
+
+.deliveries-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+.deliveries-table th, .deliveries-table td {
+  padding: 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid #EEE;
+}
+
+.deliveries-table th {
+  background: var(--color-bg-primary);
+}
+
+.status-cell {
+  text-transform: capitalize;
+  color: var(--color-accent-gold-hover);
+  font-weight: 600;
+}
