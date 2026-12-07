@@ -18,7 +18,7 @@ const categoryRoutes = require('./routes/categoryRoutes');
 const checkoutRoutes = require('./routes/checkoutRoutes');
 const orderRoutes = require('./routes/orderRoutes');
 const deliveryRoutes = require('./routes/deliveryRoutes');
-const paymentRoutes = require('./routes/paymentRoutes'); // <-- ADDED
+const paymentRoutes = require('./routes/paymentRoutes');
 
 const app = express();
 const httpServer = createServer(app);
@@ -27,7 +27,7 @@ connectDB();
 
 app.use(helmet());
 app.use(cors({
-  origin: process.env.NODE_ENV === 'production' ? 'YOUR_FRONTEND_URL' : 'http://localhost:5173',
+  origin: process.env.NODE_ENV === 'production' ? process.env.FRONTEND_URL : 'http://localhost:5173',
   credentials: true
 }));
 app.use(express.json({ limit: '10kb' }));
@@ -47,7 +47,7 @@ app.use('/api/categories', categoryRoutes);
 app.use('/api/checkout', checkoutRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/deliveries', deliveryRoutes);
-app.use('/api/payments', paymentRoutes); // <-- ADDED
+app.use('/api/payments', paymentRoutes);
 
 app.use((req, res, next) => {
   next(new ApiError(`Can't find ${req.originalUrl} on this server!`, 404));

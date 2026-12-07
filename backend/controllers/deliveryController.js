@@ -11,7 +11,6 @@ const CourierEarning = require('../models/CourierEarning');
 const otpService = require('../services/otpService');
 const deliveryFeeService = require('../services/deliveryFeeService');
 
-// Allowed status transitions for couriers
 const TRANSITIONS = {
   pending_assignment: ['assigned', 'cancelled'],
   assigned: ['accepted', 'cancelled'],
@@ -22,7 +21,6 @@ const TRANSITIONS = {
   arrived_at_customer: ['delivered', 'failed'],
 };
 
-// Issue a fresh OTP and deliver it to the customer as an in-app notification.
 const issueOtp = async (delivery) => {
   const { code, expiresAt } = otpService.generateOtp();
   delivery.otpCode = code;
@@ -39,6 +37,43 @@ const issueOtp = async (delivery) => {
   });
   return code;
 };
+
+// ---------- Shop owner: delivery employees ----------
+
+// @desc    Shop owner registers one of their own delivery employees
+// @route   POST /api/deliveries/employees
+exports.addDeliveryEmployee = asyncHandler(async (req, res, next) => {
+  const shop = await Shop.findOne({ owner: req.user.id });
+  if (!shop) return next(new ApiError('Shop not found', 404));
+
+  const { name, email, phone, password } = req.body;
+  if (!name || !email || !password) {
+    return next(new ApiError('Name, email and password are required', 400));
+  }
+  const exists = await User.findOne({ email });
+  if (exists) return next(new ApiError('A user with this email already exists', 400));
+
+  const employee = await User.create({
+    name, email, phone, password,
+    role: 'delivery_employee',
+    employerShop: shop._id,
+  });
+  employee.password = undefined;
+
+  res.status(201).json({ status: 'success', data: { employee } });
+});
+
+// @desc    List my shop's delivery employees
+// @route   GET /api/deliveries/employees
+exports.getDeliveryEmployees = asyncHandler(async (req, res, next) => {
+  const shop = await Shop.findOne({ owner: req.user.id });
+  if (!shop) return next(new ApiError('Shop not found', 404));
+
+  const employees = await User.find({ employerShop: shop._id, role: 'delivery_employee' }).select('-password');
+  res.status(200).json({ status: 'success', results: employees.length, data: { employees } });
+});
+
+// ---------- Delivery setup ----------
 
 // @desc    Shop requests an ABAY GEBEYA platform courier
 // @route   POST /api/deliveries/request-platform
@@ -129,7 +164,7 @@ exports.assignShopEmployee = asyncHandler(async (req, res, next) => {
     pickupAddress: { street: shop.address.street, city: 'Bahir Dar', location: shop.location },
     dropoffAddress: checkout.deliveryAddress,
     fee: feeInfo.fee,
-    courierEarnings: 0, // shop pays its own employee offline
+    courierEarnings: 0,
     distanceKm: feeInfo.distanceKm,
   });
 
@@ -147,7 +182,18 @@ exports.assignShopEmployee = asyncHandler(async (req, res, next) => {
   res.status(201).json({ status: 'success', data: { delivery } });
 });
 
-// @desc    Admin assigns a platform courier to a pending delivery request
+// ---------- Admin ----------
+
+// @desc    Admin sees delivery requests waiting for a courier
+// @route   GET /api/deliveries/unassigned
+exports.getUnassignedDeliveries = asyncHandler(async (req, res, next) => {
+  const deliveries = await Delivery.find({ status: 'pending_assignment' })
+    .populate('shop', 'name address')
+    .populate('order', 'totalAmount');
+  res.status(200).json({ status: 'success', results: deliveries.length, data: { deliveries } });
+});
+
+// @desc    Admin assigns a platform courier
 // @route   POST /api/deliveries/:id/assign-courier
 exports.assignPlatformCourier = asyncHandler(async (req, res, next) => {
   const { courierId } = req.body;
@@ -180,7 +226,52 @@ exports.assignPlatformCourier = asyncHandler(async (req, res, next) => {
   res.status(200).json({ status: 'success', data: { delivery } });
 });
 
-// @desc    Courier updates delivery status (with OTP check for 'delivered')
+// @desc    Admin creates a platform courier account
+// @route   POST /api/deliveries/couriers
+exports.createPlatformCourier = asyncHandler(async (req, res, next) => {
+  const { name, email, phone, password } = req.body;
+  if (!name || !email || !password) return next(new ApiError('Name, email and password are required', 400));
+  const exists = await User.findOne({ email });
+  if (exists) return next(new ApiError('A user with this email already exists', 400));
+
+  const courier = await User.create({ name, email, phone, password, role: 'delivery_employee', employerShop: null });
+  courier.password = undefined;
+  res.status(201).json({ status: 'success', data: { courier } });
+});
+
+// @desc    Admin lists platform couriers
+// @route   GET /api/deliveries/couriers
+exports.getPlatformCouriers = asyncHandler(async (req, res, next) => {
+  const couriers = await User.find({ role: 'delivery_employee', employerShop: null }).select('-password');
+  res.status(200).json({ status: 'success', results: couriers.length, data: { couriers } });
+});
+
+// @desc    Admin sees all deliveries
+// @route   GET /api/deliveries/all
+exports.getAllDeliveries = asyncHandler(async (req, res, next) => {
+  const deliveries = await Delivery.find()
+    .populate('courier', 'name')
+    .populate('shop', 'name')
+    .populate('order', 'orderStatus totalAmount')
+    .sort({ createdAt: -1 })
+    .limit(100);
+  res.status(200).json({ status: 'success', results: deliveries.length, data: { deliveries } });
+});
+
+// ---------- Courier ----------
+
+// @desc    Courier's assigned deliveries
+// @route   GET /api/deliveries/my-deliveries
+exports.getMyDeliveries = asyncHandler(async (req, res, next) => {
+  const deliveries = await Delivery.find({ courier: req.user.id })
+    .populate('shop', 'name address phone')
+    .populate('customer', 'name phone')
+    .populate('order', 'orderStatus totalAmount items')
+    .sort({ createdAt: -1 });
+  res.status(200).json({ status: 'success', results: deliveries.length, data: { deliveries } });
+});
+
+// @desc    Courier updates status; 'delivered' requires the customer OTP
 // @route   PATCH /api/deliveries/:id/status
 exports.updateDeliveryStatus = asyncHandler(async (req, res, next) => {
   const { status, otp, failureReason } = req.body;
@@ -200,7 +291,7 @@ exports.updateDeliveryStatus = asyncHandler(async (req, res, next) => {
     if (!otp) return next(new ApiError('OTP code is required to complete delivery', 400));
     const check = otpService.verifyOtp(delivery, otp);
     if (!check.ok) return next(new ApiError(check.message, 400));
-    
+
     delivery.otpUsed = true;
     delivery.deliveredAt = new Date();
 
@@ -208,6 +299,18 @@ exports.updateDeliveryStatus = asyncHandler(async (req, res, next) => {
     if (order) {
       order.orderStatus = 'delivered';
       await order.save();
+    }
+
+    // COD: record collection; when ALL orders of the checkout are delivered, mark it paid
+    const checkout = await Checkout.findById(delivery.checkout);
+    if (checkout && checkout.paymentMethod === 'cod') {
+      delivery.codCollected = true;
+      const siblings = await Order.find({ checkout: checkout._id });
+      const allDelivered = siblings.every((o) => o.orderStatus === 'delivered');
+      if (allDelivered && checkout.paymentStatus !== 'paid') {
+        checkout.paymentStatus = 'paid';
+        await checkout.save();
+      }
     }
 
     if (delivery.type === 'platform_managed' && delivery.courierEarnings > 0) {
@@ -238,18 +341,6 @@ exports.updateDeliveryStatus = asyncHandler(async (req, res, next) => {
   res.status(200).json({ status: 'success', data: { delivery } });
 });
 
-// @desc    Courier's assigned deliveries
-// @route   GET /api/deliveries/my-deliveries
-exports.getMyDeliveries = asyncHandler(async (req, res, next) => {
-  const deliveries = await Delivery.find({ courier: req.user.id })
-    .populate('shop', 'name address phone')
-    .populate('customer', 'name phone')
-    .populate('order', 'orderStatus totalAmount')
-    .sort({ createdAt: -1 });
-
-  res.status(200).json({ status: 'success', results: deliveries.length, data: { deliveries } });
-});
-
 // @desc    Shop owner monitors deliveries for their shop
 // @route   GET /api/deliveries/shop-deliveries
 exports.getShopDeliveries = asyncHandler(async (req, res, next) => {
@@ -260,21 +351,10 @@ exports.getShopDeliveries = asyncHandler(async (req, res, next) => {
     .populate('courier', 'name phone')
     .populate('order', 'orderStatus')
     .sort({ createdAt: -1 });
-
   res.status(200).json({ status: 'success', results: deliveries.length, data: { deliveries } });
 });
 
-// @desc    Admin sees delivery requests waiting for a courier
-// @route   GET /api/deliveries/unassigned
-exports.getUnassignedDeliveries = asyncHandler(async (req, res, next) => {
-  const deliveries = await Delivery.find({ status: 'pending_assignment' })
-    .populate('shop', 'name address')
-    .populate('order', 'totalAmount');
-
-  res.status(200).json({ status: 'success', results: deliveries.length, data: { deliveries } });
-});
-
-// @desc    Single delivery details
+// @desc    Single delivery details (owner-checked)
 // @route   GET /api/deliveries/:id
 exports.getDeliveryById = asyncHandler(async (req, res, next) => {
   const delivery = await Delivery.findById(req.params.id)
