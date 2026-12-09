@@ -22,6 +22,9 @@ const RecommendedProducts = () => {
     fetchProducts();
   }, []);
 
+  // Don't render a dead empty band while the marketplace has no products yet
+  if (!loading && products.length === 0) return null;
+
   return (
     <section className="recommended-section">
       <div className="container">
@@ -29,9 +32,9 @@ const RecommendedProducts = () => {
           <h2>Recommended for You</h2>
           <a href="/shop" className="view-all">View All →</a>
         </div>
-        
+
         {loading ? (
-          <p>Loading products...</p>
+          <p className="text-muted">Loading products...</p>
         ) : (
           <div className="products-grid">
             {products.map((product) => (

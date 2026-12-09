@@ -1,14 +1,14 @@
 /* frontend/src/components/home/SpecialOffers.css */
-.offers-section { padding: 0 0 var(--spacing-2xl); }
+.offers-section { padding: clamp(2.5rem, 4vw, 4rem) 0; }
 
 .offers-banner {
   background: linear-gradient(120deg, #1A1A1A 0%, #2B2416 100%);
   border-radius: var(--radius-xl);
-  padding: var(--spacing-2xl);
+  padding: clamp(2.5rem, 4vw, 4rem) clamp(2rem, 4vw, 4.5rem);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-xl);
+  gap: clamp(1.5rem, 3vw, 3rem);
   position: relative;
   overflow: hidden;
 }
@@ -16,22 +16,38 @@
 .offers-banner::after {
   content: '';
   position: absolute;
-  right: -60px;
-  top: -60px;
+  right: 6%;
+  top: -60%;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: rgba(201, 162, 39, 0.14);
+}
+
+.offers-banner::before {
+  content: '';
+  position: absolute;
+  right: 12%;
+  bottom: -70%;
   width: 260px;
   height: 260px;
   border-radius: 50%;
-  background: rgba(201, 162, 39, 0.15);
+  background: rgba(201, 162, 39, 0.10);
 }
 
 .offers-script {
   font-family: var(--font-script);
-  font-size: 1.6rem;
+  font-size: 1.7rem;
   color: var(--color-accent-gold);
 }
 
-.offers-text h2 { color: #fff; font-size: var(--fs-3xl); margin: 0.25rem 0 0.5rem; }
-.offers-text p { color: rgba(255, 255, 255, 0.75); max-width: 520px; font-size: var(--fs-sm); }
+.offers-text h2 { color: #fff; font-size: clamp(1.8rem, 2.6vw, 2.6rem); margin: 0.25rem 0 0.6rem; }
+
+.offers-text p {
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 560px;
+  font-size: 0.95rem;
+}
 
 .offers-btn {
   position: relative;
@@ -39,11 +55,12 @@
   background: var(--color-accent-gold);
   color: #1A1A1A;
   font-weight: 700;
-  padding: 0.9rem 1.8rem;
+  padding: 1rem 2rem;
   border-radius: var(--radius-full);
   white-space: nowrap;
   transition: all var(--transition-base);
   flex-shrink: 0;
+  box-shadow: 0 12px 30px rgba(201, 162, 39, 0.35);
 }
 
 .offers-btn:hover {

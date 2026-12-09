@@ -17,14 +17,21 @@ const Hero = () => {
     <section className="hero-section">
       {/* Photographic-style city panel (pure CSS + SVG, offline safe) */}
       <div className="hero-photo">
-        <svg className="photo-birds" viewBox="0 0 140 44" fill="none" stroke="#5A675A" strokeWidth="2.2" strokeLinecap="round">
+        <span className="photo-sun"></span>
+        <svg className="photo-birds" viewBox="0 0 140 44" fill="none" stroke="#66755F" strokeWidth="2.2" strokeLinecap="round">
           <path d="M10 16q5.5-6.5 11 0q5.5-6.5 11 0" />
           <path d="M62 9q4.5-5.5 9 0q4.5-5.5 9 0" />
           <path d="M104 20q4.5-5.5 9 0q4.5-5.5 9 0" />
         </svg>
         <svg className="photo-skyline" viewBox="0 0 600 150" preserveAspectRatio="none">
-          <path fill="rgba(74,92,74,0.35)" d="M0 150V104h36V78h22v26h30V60h26v44h24V92h40v58z" />
-          <path fill="rgba(52,68,52,0.55)" d="M282 150V50l9-34 9 34v100z M312 150V78h34v72z M354 150V56h18v94z M380 150V92h46v58z M434 150V70h24v80z M466 150V98h54v52z M526 150V80h30v70z M562 150V104h38v46z" />
+          {/* distant low town */}
+          <path fill="rgba(88,102,84,0.28)" d="M0 150v-34h28v-14h20v14h26v-22h24v22h30v-10h34v10h28v-26h22v26h40v-12h30v12h36v44z" />
+          {/* nearer buildings */}
+          <path fill="rgba(64,78,60,0.40)" d="M330 150v-40h26v40z M362 150v-56h16v56z M384 150v-30h30v30z M420 150v-48h20v48z M446 150v-26h34v26z M486 150v-42h24v42z M516 150v-20h40v20z M562 150v-34h38v34z" />
+          {/* monument silhouette */}
+          <path fill="rgba(48,60,44,0.45)" d="M296 150V64l7-26 7 26v86z" />
+          {/* lake band */}
+          <rect x="0" y="140" width="600" height="10" fill="rgba(158,184,200,0.45)" />
         </svg>
         <div className="photo-script">
           <span>Support<br />Local Business</span>

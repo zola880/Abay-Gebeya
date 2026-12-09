@@ -6,32 +6,35 @@
   overflow: hidden;
 }
 
-/* ---- Right-side "photo" panel ---- */
+/* ---- Right-side "photo" panel, feathered with a true alpha mask ---- */
 .hero-photo {
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
-  width: min(46%, 920px);
+  width: min(50%, 1100px);
   background:
-    radial-gradient(circle at 68% 16%, rgba(255, 255, 255, 0.55), transparent 42%),
-    linear-gradient(180deg, #C2CED6 0%, #D9CFBA 42%, #A8AC8E 68%, #77836A 100%);
+    linear-gradient(180deg, #C9D3D8 0%, #E0D8C4 40%, #BDBFA2 66%, #939C82 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 26%);
 }
 
-.hero-photo::before {
-  content: '';
+.photo-sun {
   position: absolute;
-  inset: 0 auto 0 0;
-  width: 140px;
-  background: linear-gradient(90deg, #F4EBE0 0%, rgba(244, 235, 224, 0) 100%);
+  top: 9%;
+  right: 20%;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 246, 218, 0.85), rgba(255, 246, 218, 0) 70%);
 }
 
 .photo-birds {
   position: absolute;
-  top: 9%;
-  right: 12%;
-  width: 150px;
-  opacity: 0.8;
+  top: 10%;
+  right: 10%;
+  width: 140px;
+  opacity: 0.7;
 }
 
 .photo-skyline {
@@ -40,13 +43,13 @@
   right: 0;
   bottom: 0;
   width: 100%;
-  height: 34%;
+  height: 30%;
 }
 
 .photo-script {
   position: absolute;
-  right: clamp(1rem, 3vw, 4rem);
-  bottom: 16%;
+  right: clamp(2rem, 4vw, 5rem);
+  bottom: 20%;
   text-align: right;
   transform: rotate(-3deg);
 }
@@ -56,7 +59,7 @@
   font-size: clamp(1.8rem, 2.6vw, 2.6rem);
   line-height: 1.1;
   color: #FFFFFF;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
 }
 
 .photo-script svg { width: 200px; margin-top: 0.3rem; margin-left: auto; display: block; }
@@ -158,7 +161,6 @@
   border-radius: 50%;
   border: 3px solid #FBF7F0;
   margin-left: -12px;
-  background-size: cover;
 }
 .av:first-child { margin-left: 0; }
 .av-1 { background: radial-gradient(circle at 35% 30%, #E8B98A, #8A5A32); }
@@ -170,13 +172,13 @@
 .stat-text strong { font-size: var(--fs-sm); font-weight: 700; }
 .stat-text small { font-size: var(--fs-xs); color: var(--color-text-muted); }
 
-/* ---- Visual composition ---- */
+/* ---- Visual composition: everything clusters around the circle ---- */
 .hero-visual { position: relative; height: clamp(420px, 44vw, 560px); }
 
 .visual-circle {
   position: absolute;
   top: 50%;
-  left: 50%;
+  left: 56%;
   transform: translate(-50%, -50%);
   width: clamp(300px, 30vw, 440px);
   height: clamp(300px, 30vw, 440px);
@@ -188,7 +190,7 @@
 .bag-card {
   position: absolute;
   top: 50%;
-  left: 50%;
+  left: 56%;
   transform: translate(-50%, -52%) rotate(-5deg);
   width: clamp(190px, 17vw, 250px);
   height: clamp(220px, 20vw, 290px);
@@ -203,7 +205,7 @@
   z-index: 2;
 }
 
-.bag-monogram { width: 42%; height: auto; color: var(--color-accent-gold); }
+.bag-monogram { width: 46%; height: auto; color: var(--color-accent-gold); }
 
 .bag-name {
   color: #fff;
@@ -254,9 +256,10 @@
 .fc-info .star { color: var(--color-accent-gold); font-style: normal; }
 .fc-info .cnt { color: var(--color-text-muted); font-style: normal; font-weight: 400; }
 
-.fc-1 { top: 4%; left: 0%; transform: rotate(-6deg); }
-.fc-2 { top: 36%; left: -6%; animation-delay: 1.3s; }
-.fc-3 { bottom: 10%; left: 6%; transform: rotate(5deg); animation-delay: 2.2s; }
+/* clustered tightly around the circle, like the reference */
+.fc-1 { top: 2%; left: 24%; transform: rotate(-6deg); }
+.fc-2 { top: 32%; left: 8%; animation-delay: 1.3s; }
+.fc-3 { bottom: 12%; left: 26%; transform: rotate(5deg); animation-delay: 2.2s; }
 
 @keyframes floaty {
   0%, 100% { margin-top: 0; }
@@ -265,8 +268,8 @@
 
 .hero-dots {
   position: absolute;
-  left: 4%;
-  bottom: 0;
+  left: 24%;
+  bottom: 2%;
   display: flex;
   gap: 7px;
   z-index: 3;
@@ -276,9 +279,12 @@
 .dot.active { background: var(--color-accent-gold); width: 24px; border-radius: var(--radius-full); }
 
 @media (max-width: 980px) {
-  .hero-photo { width: 100%; opacity: 0.35; }
+  .hero-photo { width: 100%; opacity: 0.35; -webkit-mask-image: none; mask-image: none; }
   .hero-container { grid-template-columns: 1fr; text-align: center; }
   .hero-description { margin-left: auto; margin-right: auto; }
   .hero-actions, .hero-stats { justify-content: center; }
   .hero-visual { height: 420px; }
+  .visual-circle, .bag-card { left: 50%; }
+  .fc-1 { left: 8%; } .fc-2 { left: 0%; } .fc-3 { left: 12%; }
+  .hero-dots { left: 12%; }
 }

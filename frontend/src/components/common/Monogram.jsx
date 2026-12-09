@@ -1,20 +1,23 @@
 // frontend/src/components/common/Monogram.jsx
-// Line-art AG monogram used in navbar, hero bag and footer
+// Clean line-art AG monogram (navbar, hero bag, footer)
 const Monogram = ({ className }) => (
   <svg
     className={className}
-    viewBox="0 0 48 48"
+    viewBox="0 0 64 64"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2.8"
+    strokeWidth="3.6"
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
   >
-    <path d="M17 13a7 7 0 0 1 14 0" />
-    <path d="M8 40 17 16l9 24" />
-    <path d="M11.5 32h11" />
-    <path d="M39 21a9.5 9.5 0 1 0 1.5 14H33" />
+    {/* bag-handle arc */}
+    <path d="M22 18a10 10 0 0 1 20 0" />
+    {/* letter A */}
+    <path d="M12 52 24 22l12 30" />
+    <path d="M17 42h14" />
+    {/* letter G */}
+    <path d="M53.5 27.5A14 14 0 1 0 56 42H46" />
   </svg>
 );
 

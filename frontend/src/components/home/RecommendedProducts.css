@@ -1,6 +1,6 @@
 /* frontend/src/components/home/RecommendedProducts.css */
 .recommended-section {
-  padding: var(--spacing-2xl) 0;
+  padding: var(--spacing-2xl) 0 0;
   background: var(--color-bg-primary);
 }
 
@@ -11,15 +11,15 @@
   margin-bottom: var(--spacing-xl);
 }
 
-.section-header h2 {
-  font-size: var(--fs-2xl);
-}
+.section-header h2 { font-size: clamp(1.9rem, 2.6vw, 2.6rem); }
 
 .view-all {
-  color: var(--color-accent-gold);
-  font-weight: 500;
+  color: var(--color-text-primary);
+  font-weight: 600;
   font-size: var(--fs-sm);
 }
+
+.view-all:hover { color: var(--color-accent-gold-hover); }
 
 .products-grid {
   display: grid;
