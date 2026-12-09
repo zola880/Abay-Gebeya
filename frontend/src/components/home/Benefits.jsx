@@ -1,4 +1,5 @@
 // frontend/src/components/home/Benefits.jsx
+import { Link } from 'react-router-dom';
 import './Benefits.css';
 
 const IconCart = () => (
@@ -28,7 +29,7 @@ const IconLock = () => (
 );
 
 const BENEFITS = [
-  { icon: <IconCart />, title: 'One Cart, Many Shops', text: 'Buy from several Bahir Dar businesses in a single checkout — we split the orders automatically.' },
+  { icon: <IconCart />, title: 'One Cart, Many Shops', text: 'Buy from several Bahir Dar businesses in a single checkout — orders are split to each shop automatically.' },
   { icon: <IconShield />, title: 'Verified Local Shops', text: 'Every store is reviewed and approved by our team before it can sell on the marketplace.' },
   { icon: <IconTruck />, title: 'Fast City Delivery', text: 'Shop couriers or ABAY GEBEYA riders deliver anywhere inside Bahir Dar, with OTP proof of delivery.' },
   { icon: <IconLock />, title: 'Secure Payments', text: 'Pay online with Chapa (Telebirr, CBE Birr, cards) or cash on delivery — your choice.' },
@@ -37,17 +38,26 @@ const BENEFITS = [
 const Benefits = () => {
   return (
     <section className="benefits-section" id="benefits">
-      <div className="container">
-        <div className="benefits-head">
-          <h2>Why Bahir Dar Shops Smarter With Us</h2>
-          <p>A connected marketplace built only for our city</p>
+      <div className="container benefits-layout">
+        <div className="benefits-intro">
+          <span className="benefits-script">Why ABAY GEBEYA</span>
+          <h2>One marketplace for every shop in Bahir Dar.</h2>
+          <p>
+            Customers get one cart, one checkout and trusted local delivery.
+            Shop owners get a storefront, order book, delivery network and
+            business insights — without leaving the city they serve.
+          </p>
+          <Link to="/register" className="benefits-cta">Open Your Shop Today →</Link>
         </div>
-        <div className="benefits-grid">
+
+        <div className="benefits-list">
           {BENEFITS.map((b) => (
-            <div key={b.title} className="benefit-card">
+            <div className="benefit-row" key={b.title}>
               <span className="benefit-icon">{b.icon}</span>
-              <h4>{b.title}</h4>
-              <p>{b.text}</p>
+              <div className="benefit-copy">
+                <h4>{b.title}</h4>
+                <p>{b.text}</p>
+              </div>
             </div>
           ))}
         </div>
