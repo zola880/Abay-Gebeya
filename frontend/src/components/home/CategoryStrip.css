@@ -5,7 +5,7 @@
   background: var(--color-bg-white);
   border-radius: var(--radius-xl);
   box-shadow: 0 24px 60px rgba(30, 24, 10, 0.12);
-  padding: clamp(1.3rem, 2vw, 2rem) clamp(1.4rem, 2.4vw, 2.4rem);
+  padding: clamp(1.4rem, 2vw, 2.1rem) clamp(1.4rem, 2.4vw, 2.6rem);
   display: flex;
   align-items: center;
   gap: clamp(1.2rem, 2vw, 2.4rem);
@@ -19,49 +19,63 @@
 }
 
 .cat-grid-icon { color: var(--color-accent-gold); display: flex; }
-.cat-grid-icon svg { width: 32px; height: 32px; }
+.cat-grid-icon svg { width: 34px; height: 34px; }
 
-.category-header h3 { font-size: clamp(1.3rem, 1.7vw, 1.7rem); }
+.category-header h3 { font-size: clamp(1.35rem, 1.7vw, 1.75rem); }
 .category-header p { font-size: var(--fs-xs); color: var(--color-text-muted); }
 
 .category-grid { display: flex; align-items: stretch; flex: 1; justify-content: space-between; }
 
 .category-card {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 0.85rem; padding: 0.6rem 1rem; border-radius: var(--radius-lg);
+  gap: 0.55rem; padding: 0.4rem 1rem; border-radius: var(--radius-lg);
   transition: all var(--transition-base); flex: 1; min-width: 0;
 }
 
 .category-card + .category-card { border-left: 1px solid rgba(26, 26, 26, 0.07); }
 .category-card:hover { background: var(--color-bg-primary); transform: translateY(-3px); }
 
-/* White rounded tile — product photo floats on white, like the reference cut-outs */
+/* Invisible tile: the photo's background melts into the white card,
+   leaving a floating product cut-out with a soft shadow (reference look) */
 .cat-tile {
-  position: relative; overflow: hidden;
-  width: 88px; height: 88px;
-  border-radius: 18px;
-  background: #FFFFFF;
+  position: relative;
+  width: 96px; height: 96px;
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 12px 26px rgba(30, 24, 10, 0.10), inset 0 0 0 1px rgba(26, 26, 26, 0.04);
-  transition: transform var(--transition-base);
+  background: transparent;
 }
-
-.category-card:hover .cat-tile { transform: scale(1.07); }
 
 .cat-tile img {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
   object-fit: cover;
-  mix-blend-mode: multiply;   /* melts white photo backgrounds into the tile */
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(circle at 50% 46%, #000 42%, transparent 74%);
+  mask-image: radial-gradient(circle at 50% 46%, #000 42%, transparent 74%);
+  filter: drop-shadow(0 12px 14px rgba(30, 24, 10, 0.28));
   z-index: 2;
+  transition: transform var(--transition-base);
 }
 
-.tile-fb { font-style: normal; font-size: 2.4rem; z-index: 1; }
+.category-card:hover .cat-tile img { transform: scale(1.08); }
 
-.tile-more { background: #FFFFFF; color: var(--color-text-primary); }
-.tile-more svg { width: 30px; height: 30px; }
+.tile-fb {
+  font-style: normal;
+  font-size: 2.6rem;
+  filter: drop-shadow(0 10px 12px rgba(30, 24, 10, 0.25));
+  z-index: 1;
+}
 
-.cat-name { font-size: 0.85rem; font-weight: 600; text-align: center; line-height: 1.35; }
+.tile-more { background: transparent; color: var(--color-text-primary); }
+.tile-more svg { width: 32px; height: 32px; }
+
+.cat-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #333333;
+  text-align: center;
+  line-height: 1.35;
+}
+
 .more-card .cat-name { color: var(--color-text-secondary); }
 
 @media (max-width: 1000px) {

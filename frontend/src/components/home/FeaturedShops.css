@@ -26,53 +26,55 @@
 }
 .featured-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-card); }
 
-.featured-cover { height: 170px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-
-.featured-cover::after {
-  content: ''; position: absolute; inset: 0;
-  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.08) 0 14px, transparent 14px 34px);
+/* Clean photo cover — no overlays */
+.featured-cover {
+  height: 165px; position: relative; overflow: hidden;
+  background: var(--color-bg-secondary);
 }
 
-.cover-0 { background: linear-gradient(135deg, #DCE6F5 0%, #AFC4E4 100%); }
-.cover-1 { background: linear-gradient(135deg, #E8E8EC 0%, #B9B9C2 100%); }
-.cover-2 { background: linear-gradient(135deg, #F0E7DA 0%, #D3BD9C 100%); }
-.cover-3 { background: linear-gradient(135deg, #F6E0E7 0%, #DFB4C4 100%); }
-
-.cover-emoji { font-size: 3.6rem; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.22)); transform: rotate(-6deg); z-index: 1; }
-
-.cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; transition: transform var(--transition-base); }
+.cover-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-base);
+}
 .featured-card:hover .cover-img { transform: scale(1.06); }
 
-/* Logo medallion overlapping the cover/body seam, like the reference */
+/* Logo medallion inside the cover, bottom-left (reference position) */
 .featured-logo {
-  position: absolute; left: 18px; bottom: -27px;
-  width: 58px; height: 58px; border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #2E2E2E, #0C0C0C);
-  color: var(--color-accent-gold);
-  font-family: var(--font-serif); font-size: 1.45rem; font-weight: 700;
+  position: absolute; left: 16px; bottom: 12px;
+  width: 62px; height: 62px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  border: 3px solid var(--color-bg-white);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+  font-family: var(--font-serif); font-size: 1.7rem; font-weight: 700;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
   z-index: 3;
 }
 
-/* Body: name+rating left, arrow medallion right (reference layout) */
+.featured-logo svg { width: 30px; height: 30px; }
+
+/* Body: name + double-star rating left, arrow medallion right */
 .featured-body {
   display: flex; justify-content: space-between; align-items: center;
   gap: var(--spacing-md);
-  padding: 2.15rem var(--spacing-lg) var(--spacing-lg);
+  padding: 0.95rem 1.1rem 1.05rem;
 }
 
-.featured-info h4 { font-size: 1.05rem; margin-bottom: 3px; }
+.featured-info h4 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--color-text-primary);
+  margin-bottom: 2px;
+}
 
-.featured-rating { font-size: var(--fs-sm); color: var(--color-text-secondary); font-weight: 600; }
-.featured-rating .star { color: var(--color-accent-gold); font-size: 1rem; }
-.featured-rating .muted { font-weight: 400; }
+.featured-rating { font-size: 0.85rem; color: var(--color-text-primary); font-weight: 700; }
+.featured-rating .star { color: var(--color-accent-gold); font-size: 0.95rem; }
+.featured-rating .star.dim { opacity: 0.45; }
 
 .featured-arrow {
   width: 42px; height: 42px; border-radius: 50%;
   background: var(--color-bg-white);
-  box-shadow: 0 6px 16px rgba(30, 24, 10, 0.14), inset 0 0 0 1px rgba(26, 26, 26, 0.06);
+  box-shadow: 0 6px 16px rgba(30, 24, 10, 0.16), inset 0 0 0 1px rgba(26, 26, 26, 0.07);
   display: flex; align-items: center; justify-content: center;
   color: var(--color-text-primary); font-size: 1.05rem;
   flex-shrink: 0;
