@@ -12,26 +12,17 @@ const StoreIcon = () => (
   </svg>
 );
 
+const hideOnError = (e) => { e.target.style.display = 'none'; };
+
 const Hero = () => {
   return (
     <section className="hero-section">
-      {/* Photographic-style city panel (pure CSS + SVG, offline safe) */}
+      {/* Photographic panel (real photo, feathered into the cream) */}
       <div className="hero-photo">
-        <span className="photo-sun"></span>
-        <svg className="photo-birds" viewBox="0 0 140 44" fill="none" stroke="#66755F" strokeWidth="2.2" strokeLinecap="round">
+        <svg className="photo-birds" viewBox="0 0 140 44" fill="none" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round">
           <path d="M10 16q5.5-6.5 11 0q5.5-6.5 11 0" />
           <path d="M62 9q4.5-5.5 9 0q4.5-5.5 9 0" />
           <path d="M104 20q4.5-5.5 9 0q4.5-5.5 9 0" />
-        </svg>
-        <svg className="photo-skyline" viewBox="0 0 600 150" preserveAspectRatio="none">
-          {/* distant low town */}
-          <path fill="rgba(88,102,84,0.28)" d="M0 150v-34h28v-14h20v14h26v-22h24v22h30v-10h34v10h28v-26h22v26h40v-12h30v12h36v44z" />
-          {/* nearer buildings */}
-          <path fill="rgba(64,78,60,0.40)" d="M330 150v-40h26v40z M362 150v-56h16v56z M384 150v-30h30v30z M420 150v-48h20v48z M446 150v-26h34v26z M486 150v-42h24v42z M516 150v-20h40v20z M562 150v-34h38v34z" />
-          {/* monument silhouette */}
-          <path fill="rgba(48,60,44,0.45)" d="M296 150V64l7-26 7 26v86z" />
-          {/* lake band */}
-          <rect x="0" y="140" width="600" height="10" fill="rgba(158,184,200,0.45)" />
         </svg>
         <div className="photo-script">
           <span>Support<br />Local Business</span>
@@ -64,10 +55,10 @@ const Hero = () => {
 
           <div className="hero-stats">
             <div className="stat-avatars">
-              <span className="av av-1"></span>
-              <span className="av av-2"></span>
-              <span className="av av-3"></span>
-              <span className="av av-4"></span>
+              <span className="av"><img src="/images/avatar-1.jpg" alt="" onError={hideOnError} /><i className="av-fb av-1"></i></span>
+              <span className="av"><img src="/images/avatar-2.jpg" alt="" onError={hideOnError} /><i className="av-fb av-2"></i></span>
+              <span className="av"><img src="/images/avatar-3.jpg" alt="" onError={hideOnError} /><i className="av-fb av-3"></i></span>
+              <span className="av"><img src="/images/avatar-4.jpg" alt="" onError={hideOnError} /><i className="av-fb av-4"></i></span>
             </div>
             <div className="stat-text">
               <strong>10K+ Happy Customers</strong>
@@ -85,7 +76,7 @@ const Hero = () => {
           </div>
 
           <div className="float-card fc-1">
-            <span className="fc-tile">👟</span>
+            <span className="fc-tile"><img src="/images/fc-sneaker.jpg" alt="" onError={hideOnError} />👟</span>
             <div className="fc-info">
               <span className="fc-store"><StoreIcon /> Fashion Hub</span>
               <small><i className="star">★</i> 4.8 <i className="cnt">(2.1k)</i></small>
@@ -93,7 +84,7 @@ const Hero = () => {
           </div>
 
           <div className="float-card fc-2">
-            <span className="fc-tile">🎧</span>
+            <span className="fc-tile"><img src="/images/fc-headphones.jpg" alt="" onError={hideOnError} />🎧</span>
             <div className="fc-info">
               <span className="fc-store"><StoreIcon /> Tech World</span>
               <small><i className="star">★</i> 4.7 <i className="cnt">(1.5k)</i></small>
@@ -101,7 +92,7 @@ const Hero = () => {
           </div>
 
           <div className="float-card fc-3">
-            <span className="fc-tile">👜</span>
+            <span className="fc-tile"><img src="/images/fc-bag.jpg" alt="" onError={hideOnError} />👜</span>
             <div className="fc-info">
               <span className="fc-store"><StoreIcon /> Style Corner</span>
               <small><i className="star">★</i> 4.9 <i className="cnt">(980)</i></small>

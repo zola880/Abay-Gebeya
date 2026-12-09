@@ -5,15 +5,13 @@ import shopService from '../../services/shopService';
 import './FeaturedShops.css';
 
 const CATEGORY_EMOJI = {
-  'Fashion & Apparel': '👕',
-  Electronics: '📱',
-  'Home & Living': '🛋️',
-  'Beauty & Personal Care': '💄',
-  'Sports & Outdoors': '⚽',
-  Groceries: '🛒',
-  'Books & Media': '📚',
-  Automotive: '🚗',
+  'Fashion & Apparel': '👕', Electronics: '📱', 'Home & Living': '🛋️',
+  'Beauty & Personal Care': '💄', 'Sports & Outdoors': '⚽', Groceries: '🛒',
+  'Books & Media': '📚', Automotive: '🚗', 'Health & Wellness': '🧴',
 };
+
+const COVERS = ['/images/shop-1.jpg', '/images/shop-2.jpg', '/images/shop-3.jpg', '/images/shop-4.jpg'];
+const hideOnError = (e) => { e.target.style.display = 'none'; };
 
 const CityArt = () => (
   <svg className="featured-art" viewBox="0 0 320 130" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
@@ -53,6 +51,7 @@ const FeaturedShops = () => {
             <Link to={`/shop/${shop._id}`} key={shop._id} className="featured-card">
               <div className={`featured-cover cover-${i % 4}`}>
                 <span className="cover-emoji">{CATEGORY_EMOJI[shop.category] || '🏪'}</span>
+                <img className="cover-img" src={COVERS[i % 4]} alt={shop.name} onError={hideOnError} />
                 <span className="featured-logo">{shop.name.charAt(0).toUpperCase()}</span>
                 <span className="featured-arrow">→</span>
               </div>

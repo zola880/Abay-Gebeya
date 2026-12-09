@@ -13,6 +13,17 @@ const GridIcon = () => (
   </svg>
 );
 
+const CATEGORY_IMG = {
+  'fashion-apparel': '/images/cat-fashion.jpg',
+  'electronics': '/images/cat-electronics.jpg',
+  'home-living': '/images/cat-home.jpg',
+  'beauty-personal-care': '/images/cat-beauty.jpg',
+  'sports-outdoors': '/images/cat-sports.jpg',
+  'health-wellness': '/images/cat-wellness.jpg',
+};
+
+const hideOnError = (e) => { e.target.style.display = 'none'; };
+
 const CategoryStrip = () => {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -49,9 +60,14 @@ const CategoryStrip = () => {
             ) : categories.length === 0 ? (
               <p className="text-muted">No categories available yet.</p>
             ) : (
-              categories.slice(0, 6).map((cat, i) => (
+              categories.slice(0, 6).map((cat) => (
                 <Link to={`/shop?category=${cat._id}`} key={cat._id} className="category-card">
-                  <span className={`cat-tile tile-${i % 6}`}>{cat.icon || '📦'}</span>
+                  <span className="cat-tile">
+                    <i className="tile-fb">{cat.icon || '📦'}</i>
+                    {CATEGORY_IMG[cat.slug] && (
+                      <img src={CATEGORY_IMG[cat.slug]} alt={cat.name} onError={hideOnError} />
+                    )}
+                  </span>
                   <span className="cat-name">{cat.name}</span>
                 </Link>
               ))
