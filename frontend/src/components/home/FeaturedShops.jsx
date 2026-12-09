@@ -52,15 +52,17 @@ const FeaturedShops = () => {
               <div className={`featured-cover cover-${i % 4}`}>
                 <span className="cover-emoji">{CATEGORY_EMOJI[shop.category] || '🏪'}</span>
                 <img className="cover-img" src={COVERS[i % 4]} alt={shop.name} onError={hideOnError} />
-                <span className="featured-logo">{shop.name.charAt(0).toUpperCase()}</span>
-                <span className="featured-arrow">→</span>
+                <span className="featured-logo">{shop.logo || shop.name.charAt(0).toUpperCase()}</span>
               </div>
               <div className="featured-body">
-                <h4>{shop.name}</h4>
-                <div className="featured-rating">
-                  <span className="star">★</span> {shop.rating || 'New'}
-                  <span className="muted">· {shop.productCount || 0} products</span>
+                <div className="featured-info">
+                  <h4>{shop.name}</h4>
+                  <div className="featured-rating">
+                    <span className="star">★</span> {shop.rating || 'New'}
+                    <span className="muted">· {shop.productCount || 0} products</span>
+                  </div>
                 </div>
+                <span className="featured-arrow">→</span>
               </div>
             </Link>
           ))}

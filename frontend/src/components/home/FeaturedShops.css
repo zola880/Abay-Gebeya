@@ -43,28 +43,39 @@
 .cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; transition: transform var(--transition-base); }
 .featured-card:hover .cover-img { transform: scale(1.06); }
 
+/* Logo medallion overlapping the cover/body seam, like the reference */
 .featured-logo {
-  position: absolute; left: 18px; bottom: -26px;
+  position: absolute; left: 18px; bottom: -27px;
   width: 58px; height: 58px; border-radius: 50%;
   background: radial-gradient(circle at 32% 28%, #2E2E2E, #0C0C0C);
-  color: var(--color-accent-gold); font-family: var(--font-serif);
-  font-size: 1.5rem; font-weight: 700;
+  color: var(--color-accent-gold);
+  font-family: var(--font-serif); font-size: 1.45rem; font-weight: 700;
   display: flex; align-items: center; justify-content: center;
-  border: 3px solid var(--color-bg-white); z-index: 3;
+  border: 3px solid var(--color-bg-white);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+  z-index: 3;
 }
 
-.featured-arrow {
-  position: absolute; right: 14px; bottom: 14px;
-  width: 40px; height: 40px; border-radius: 50%;
-  background: var(--color-bg-white); box-shadow: var(--shadow-md);
-  display: flex; align-items: center; justify-content: center;
-  color: var(--color-text-primary); font-size: 1.05rem; z-index: 3;
-  transition: all var(--transition-fast);
+/* Body: name+rating left, arrow medallion right (reference layout) */
+.featured-body {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: var(--spacing-md);
+  padding: 2.15rem var(--spacing-lg) var(--spacing-lg);
 }
-.featured-card:hover .featured-arrow { background: var(--color-accent-gold); color: #fff; transform: translateX(3px); }
 
-.featured-body { padding: 2.1rem var(--spacing-lg) var(--spacing-lg); }
-.featured-body h4 { font-size: 1.05rem; margin-bottom: 3px; }
+.featured-info h4 { font-size: 1.05rem; margin-bottom: 3px; }
+
 .featured-rating { font-size: var(--fs-sm); color: var(--color-text-secondary); font-weight: 600; }
 .featured-rating .star { color: var(--color-accent-gold); font-size: 1rem; }
 .featured-rating .muted { font-weight: 400; }
+
+.featured-arrow {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--color-bg-white);
+  box-shadow: 0 6px 16px rgba(30, 24, 10, 0.14), inset 0 0 0 1px rgba(26, 26, 26, 0.06);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-text-primary); font-size: 1.05rem;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+.featured-card:hover .featured-arrow { background: var(--color-accent-gold); color: #fff; transform: translateX(3px); }

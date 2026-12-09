@@ -28,28 +28,37 @@
 
 .category-card {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 0.8rem; padding: 0.6rem 1rem; border-radius: var(--radius-lg);
+  gap: 0.85rem; padding: 0.6rem 1rem; border-radius: var(--radius-lg);
   transition: all var(--transition-base); flex: 1; min-width: 0;
 }
 
 .category-card + .category-card { border-left: 1px solid rgba(26, 26, 26, 0.07); }
 .category-card:hover { background: var(--color-bg-primary); transform: translateY(-3px); }
 
+/* White rounded tile — product photo floats on white, like the reference cut-outs */
 .cat-tile {
   position: relative; overflow: hidden;
-  width: 84px; height: 84px; border-radius: 50%;
-  background: #fff;
+  width: 88px; height: 88px;
+  border-radius: 18px;
+  background: #FFFFFF;
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 12px 26px rgba(30, 24, 10, 0.12), inset 0 0 0 1px rgba(26, 26, 26, 0.05);
+  box-shadow: 0 12px 26px rgba(30, 24, 10, 0.10), inset 0 0 0 1px rgba(26, 26, 26, 0.04);
   transition: transform var(--transition-base);
 }
 
-.category-card:hover .cat-tile { transform: scale(1.06); }
+.category-card:hover .cat-tile { transform: scale(1.07); }
 
-.cat-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
-.tile-fb { font-style: normal; font-size: 2.2rem; z-index: 1; }
+.cat-tile img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;   /* melts white photo backgrounds into the tile */
+  z-index: 2;
+}
 
-.tile-more { background: var(--color-bg-secondary); color: var(--color-text-secondary); }
+.tile-fb { font-style: normal; font-size: 2.4rem; z-index: 1; }
+
+.tile-more { background: #FFFFFF; color: var(--color-text-primary); }
 .tile-more svg { width: 30px; height: 30px; }
 
 .cat-name { font-size: 0.85rem; font-weight: 600; text-align: center; line-height: 1.35; }
