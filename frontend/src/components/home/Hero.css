@@ -6,28 +6,22 @@
   overflow: hidden;
 }
 
-/* ---- Real photo panel, feathered into the cream on the left ---- */
+/* ---- Photo panel: woman centered so she meets the cream circle ---- */
 .hero-photo {
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
-  width: min(52%, 1150px);
+  width: min(54%, 1200px);
   background:
-    linear-gradient(180deg, rgba(210, 220, 226, 0.35), rgba(190, 196, 170, 0.25)),
-    url('/images/hero-model.jpg') right center / cover no-repeat,
+    linear-gradient(180deg, rgba(210, 220, 226, 0.30), rgba(190, 196, 170, 0.18)),
+    url('/images/hero-model.jpg') center 28% / cover no-repeat,
     linear-gradient(180deg, #C9D3D8 0%, #E0D8C4 45%, #939C82 100%);
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%);
   mask-image: linear-gradient(90deg, transparent 0, #000 30%);
 }
 
-.photo-birds {
-  position: absolute;
-  top: 9%;
-  right: 9%;
-  width: 140px;
-  opacity: 0.85;
-}
+.photo-birds { position: absolute; top: 9%; right: 9%; width: 140px; opacity: 0.85; }
 
 .photo-script {
   position: absolute;
@@ -35,6 +29,7 @@
   bottom: 18%;
   text-align: right;
   transform: rotate(-3deg);
+  z-index: 3;
 }
 
 .photo-script span {
@@ -58,32 +53,17 @@
 }
 
 .hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  background: rgba(201, 162, 39, 0.15);
-  color: var(--color-accent-gold-hover);
-  padding: 0.45rem 1.1rem;
-  border-radius: var(--radius-full);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  margin-bottom: var(--spacing-lg);
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  background: rgba(201, 162, 39, 0.15); color: var(--color-accent-gold-hover);
+  padding: 0.45rem 1.1rem; border-radius: var(--radius-full);
+  font-size: var(--fs-sm); font-weight: 600; margin-bottom: var(--spacing-lg);
 }
 
 .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent-gold); }
 
-.hero-title {
-  font-size: clamp(3rem, 4.8vw, 4.8rem);
-  letter-spacing: 1px;
-  margin-bottom: 0.2rem;
-}
+.hero-title { font-size: clamp(3rem, 4.8vw, 4.8rem); letter-spacing: 1px; margin-bottom: 0.2rem; }
 
-.hero-tagline {
-  font-family: var(--font-serif);
-  font-size: clamp(2.1rem, 3.4vw, 3.4rem);
-  margin-bottom: var(--spacing-lg);
-}
-
+.hero-tagline { font-family: var(--font-serif); font-size: clamp(2.1rem, 3.4vw, 3.4rem); margin-bottom: var(--spacing-lg); }
 .hero-tagline .gold { color: var(--color-accent-gold); }
 
 .hero-description {
@@ -115,15 +95,9 @@
 .hero-btn-outline:hover { border-color: var(--color-accent-gold); color: var(--color-accent-gold-hover); background: #fff; }
 
 .hero-stats { display: flex; align-items: center; gap: var(--spacing-md); }
-
 .stat-avatars { display: flex; }
 
-.av {
-  position: relative;
-  width: 42px; height: 42px; border-radius: 50%;
-  border: 3px solid #FBF7F0; margin-left: -12px;
-  overflow: hidden; display: block;
-}
+.av { position: relative; width: 42px; height: 42px; border-radius: 50%; border: 3px solid #FBF7F0; margin-left: -12px; overflow: hidden; display: block; }
 .av:first-child { margin-left: 0; }
 .av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
 .av-fb { position: absolute; inset: 0; z-index: 1; }
@@ -136,20 +110,20 @@
 .stat-text strong { font-size: var(--fs-sm); font-weight: 700; }
 .stat-text small { font-size: var(--fs-xs); color: var(--color-text-muted); }
 
-/* ---- Visual composition ---- */
+/* ---- Visual: circle + bag sit ON the woman, cards cascade at left edge ---- */
 .hero-visual { position: relative; height: clamp(420px, 44vw, 560px); }
 
 .visual-circle {
-  position: absolute; top: 50%; left: 56%;
+  position: absolute; top: 50%; left: 46%;
   transform: translate(-50%, -50%);
-  width: clamp(300px, 30vw, 440px); height: clamp(300px, 30vw, 440px);
+  width: clamp(300px, 30vw, 450px); height: clamp(300px, 30vw, 450px);
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, rgba(243, 231, 210, 0.9), rgba(226, 207, 169, 0.85) 70%, rgba(214, 190, 147, 0.8) 100%);
+  background: radial-gradient(circle at 35% 30%, rgba(243, 231, 210, 0.92), rgba(226, 207, 169, 0.85) 70%, rgba(214, 190, 147, 0.78) 100%);
   box-shadow: inset 0 -18px 40px rgba(122, 96, 44, 0.18);
 }
 
 .bag-card {
-  position: absolute; top: 50%; left: 56%;
+  position: absolute; top: 50%; left: 46%;
   transform: translate(-50%, -52%) rotate(-5deg);
   width: clamp(190px, 17vw, 250px); height: clamp(220px, 20vw, 290px);
   background: linear-gradient(160deg, #262626, #0D0D0D);
@@ -160,7 +134,6 @@
 }
 
 .bag-monogram { width: 46%; height: auto; color: var(--color-accent-gold); }
-
 .bag-name { color: #fff; font-family: var(--font-serif); font-size: 1.05rem; letter-spacing: 1.5px; }
 .bag-name em { color: var(--color-accent-gold); font-style: normal; }
 
@@ -186,14 +159,15 @@
 .fc-info .star { color: var(--color-accent-gold); font-style: normal; }
 .fc-info .cnt { color: var(--color-text-muted); font-style: normal; font-weight: 400; }
 
-.fc-1 { top: 2%; left: 24%; transform: rotate(-6deg); }
-.fc-2 { top: 32%; left: 8%; animation-delay: 1.3s; }
-.fc-3 { bottom: 12%; left: 26%; transform: rotate(5deg); animation-delay: 2.2s; }
+/* tight cascade over the circle's left edge, like the reference */
+.fc-1 { top: 4%; left: 0%; transform: rotate(-6deg); }
+.fc-2 { top: 32%; left: -11%; animation-delay: 1.3s; }
+.fc-3 { bottom: 12%; left: 2%; transform: rotate(5deg); animation-delay: 2.2s; }
 
 @keyframes floaty { 0%, 100% { margin-top: 0; } 50% { margin-top: -12px; } }
 
-.hero-dots { position: absolute; left: 24%; bottom: 2%; display: flex; gap: 7px; z-index: 3; }
-.dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.55); }
+.hero-dots { position: absolute; left: 4%; bottom: 2%; display: flex; gap: 7px; z-index: 3; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(120, 100, 60, 0.35); }
 .dot.active { background: var(--color-accent-gold); width: 24px; border-radius: var(--radius-full); }
 
 @media (max-width: 980px) {
@@ -203,6 +177,6 @@
   .hero-actions, .hero-stats { justify-content: center; }
   .hero-visual { height: 420px; }
   .visual-circle, .bag-card { left: 50%; }
-  .fc-1 { left: 8%; } .fc-2 { left: 0%; } .fc-3 { left: 12%; }
-  .hero-dots { left: 12%; }
+  .fc-1 { left: 6%; } .fc-2 { left: -2%; } .fc-3 { left: 10%; }
+  .hero-dots { left: 10%; }
 }
