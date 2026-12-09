@@ -1,5 +1,5 @@
 /* frontend/src/styles/global.css */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap');
 
 *,
 *::before,
@@ -52,13 +52,13 @@ input, textarea, select {
 img { max-width: 100%; display: block; }
 ul, ol { list-style: none; }
 
-section { scroll-margin-top: 90px; }
+section { scroll-margin-top: 96px; }
 
+/* Full-bleed container with responsive gutters (matches reference layout) */
 .container {
   width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 var(--spacing-lg);
+  margin: 0;
+  padding: 0 clamp(1.25rem, 3.5vw, 5.5rem);
 }
 
 .text-center { text-align: center; }

@@ -4,6 +4,15 @@ import { Link } from 'react-router-dom';
 import categoryService from '../../services/categoryService';
 import './CategoryStrip.css';
 
+const GridIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+    <rect x="4" y="4" width="6.5" height="6.5" rx="1.6" />
+    <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" />
+    <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" />
+    <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" />
+  </svg>
+);
+
 const CategoryStrip = () => {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -27,7 +36,7 @@ const CategoryStrip = () => {
       <div className="container">
         <section className="category-strip">
           <div className="category-header">
-            <span className="cat-grid-icon">▦</span>
+            <span className="cat-grid-icon"><GridIcon /></span>
             <div>
               <h3>Shop by Category</h3>
               <p>Find what you need</p>
@@ -48,7 +57,7 @@ const CategoryStrip = () => {
               ))
             )}
             <Link to="/shop" className="category-card more-card">
-              <span className="cat-tile tile-more">▦</span>
+              <span className="cat-tile tile-more"><GridIcon /></span>
               <span className="cat-name">More Categories →</span>
             </Link>
           </div>

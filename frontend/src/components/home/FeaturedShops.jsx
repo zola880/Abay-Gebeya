@@ -15,6 +15,15 @@ const CATEGORY_EMOJI = {
   Automotive: '🚗',
 };
 
+const CityArt = () => (
+  <svg className="featured-art" viewBox="0 0 320 130" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+    <path d="M8 120h304" />
+    <path d="M28 120V78a22 22 0 0 1 44 0v42M92 120V78a22 22 0 0 1 44 0v42M156 120V78a22 22 0 0 1 44 0v42" />
+    <path d="M240 120V46l12-32 12 32v74" />
+    <path d="M252 60v60M240 84h24" />
+  </svg>
+);
+
 const FeaturedShops = () => {
   const [shops, setShops] = useState([]);
 
@@ -29,6 +38,7 @@ const FeaturedShops = () => {
 
   return (
     <section className="featured-shops">
+      <CityArt />
       <div className="container">
         <div className="section-head">
           <div>
@@ -44,16 +54,14 @@ const FeaturedShops = () => {
               <div className={`featured-cover cover-${i % 4}`}>
                 <span className="cover-emoji">{CATEGORY_EMOJI[shop.category] || '🏪'}</span>
                 <span className="featured-logo">{shop.name.charAt(0).toUpperCase()}</span>
+                <span className="featured-arrow">→</span>
               </div>
               <div className="featured-body">
-                <div className="featured-info">
-                  <h4>{shop.name}</h4>
-                  <div className="featured-rating">
-                    ★ {shop.rating || 'New'}
-                    <span className="muted"> · {shop.productCount || 0} products</span>
-                  </div>
+                <h4>{shop.name}</h4>
+                <div className="featured-rating">
+                  <span className="star">★</span> {shop.rating || 'New'}
+                  <span className="muted">· {shop.productCount || 0} products</span>
                 </div>
-                <span className="featured-arrow">→</span>
               </div>
             </Link>
           ))}

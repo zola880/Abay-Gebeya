@@ -3,7 +3,34 @@ import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
+import Monogram from './Monogram';
 import './Navbar.css';
+
+const IconSearch = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+    <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+  </svg>
+);
+const IconPin = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+    <path d="M12 21s-7-6.1-7-11a7 7 0 1 1 14 0c0 4.9-7 11-7 11z" /><circle cx="12" cy="10" r="2.6" />
+  </svg>
+);
+const IconHeart = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+    <path d="M12 20s-7.5-4.9-9.5-9A5.6 5.6 0 0 1 12 6.2 5.6 5.6 0 0 1 21.5 11c-2 4.1-9.5 9-9.5 9z" />
+  </svg>
+);
+const IconBag = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+    <path d="M6 8h12l-1.2 12H7.2L6 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" />
+  </svg>
+);
+const IconChevron = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+);
 
 const Navbar = () => {
   const { cartCount } = useCart();
@@ -27,7 +54,7 @@ const Navbar = () => {
     <header className="navbar">
       <div className="navbar-container">
         <Link to="/" className="navbar-brand">
-          <span className="brand-mark">AG</span>
+          <Monogram className="brand-mark" />
           <span className="brand-text">
             <strong>ABAY GEBEYA</strong>
             <small>Shop • Manage • Grow</small>
@@ -36,14 +63,14 @@ const Navbar = () => {
 
         <nav className="navbar-links">
           <NavLink to="/" end>Home</NavLink>
-          <NavLink to="/shop">Shop</NavLink>
+          <NavLink to="/shop">Shop <span className="nav-chev">▾</span></NavLink>
           <NavLink to="/stores">Stores</NavLink>
           <div
             className="nav-dropdown"
             onMouseEnter={() => setBizOpen(true)}
             onMouseLeave={() => setBizOpen(false)}
           >
-            <button className="nav-dropdown-toggle">For Businesses ▾</button>
+            <button className="nav-dropdown-toggle">For Businesses <span className="nav-chev">▾</span></button>
             {bizOpen && (
               <div className="nav-dropdown-menu">
                 <Link to="/register">Open a Shop</Link>
@@ -57,7 +84,7 @@ const Navbar = () => {
         </nav>
 
         <form className="navbar-search" onSubmit={submitSearch}>
-          <span className="search-icon">⌕</span>
+          <span className="search-icon"><IconSearch /></span>
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -67,13 +94,13 @@ const Navbar = () => {
 
         <div className="navbar-actions">
           <button className="loc-pill" title="ABAY GEBEYA serves Bahir Dar city only">
-            <span className="loc-pin">📍</span> Bahir Dar <span className="chev">▾</span>
+            <span className="loc-pin"><IconPin /></span> Bahir Dar <span className="chev"><IconChevron /></span>
           </button>
 
-          <button className="icon-btn" title="Wishlist (coming soon)">♥</button>
+          <button className="icon-btn" title="Wishlist (coming soon)"><IconHeart /></button>
 
           <Link to="/cart" className="icon-btn cart-btn">
-            🛒
+            <IconBag />
             {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
           </Link>
 
@@ -83,8 +110,9 @@ const Navbar = () => {
               onMouseEnter={() => setUserOpen(true)}
               onMouseLeave={() => setUserOpen(false)}
             >
-              <button className="avatar-btn">
-                {user?.name?.charAt(0)?.toUpperCase()}
+              <button className="avatar-wrap">
+                <span className="avatar-btn">{user?.name?.charAt(0)?.toUpperCase()}</span>
+                <span className="chev"><IconChevron /></span>
               </button>
               {userOpen && (
                 <div className="nav-dropdown-menu right">
@@ -94,7 +122,10 @@ const Navbar = () => {
                   <Link to={roleHome}>My Dashboard</Link>
                   <Link to="/orders">My Orders</Link>
                   {user?.role === 'shop_owner' && (
-                    <Link to="/dashboard/shop/finance">Finance & Reports</Link>
+                    <>
+                      <Link to="/dashboard/shop/finance">Finance & Reports</Link>
+                      <Link to="/dashboard/shop/ai">AI Assistant</Link>
+                    </>
                   )}
                   <button className="menu-logout" onClick={() => { logout(); navigate('/'); }}>
                     Logout
