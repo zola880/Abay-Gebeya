@@ -1,6 +1,5 @@
 // frontend/src/components/home/Hero.jsx
 import { Link } from 'react-router-dom';
-import Monogram from '../common/Monogram';
 import './Hero.css';
 
 const StoreIcon = () => (
@@ -17,7 +16,7 @@ const hideOnError = (e) => { e.target.style.display = 'none'; };
 const Hero = () => {
   return (
     <section className="hero-section">
-      {/* Photographic panel (real photo, feathered into the cream) */}
+      {/* Photographic panel — the image itself carries the circle, bag & city */}
       <div className="hero-photo">
         <svg className="photo-birds" viewBox="0 0 140 44" fill="none" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round">
           <path d="M10 16q5.5-6.5 11 0q5.5-6.5 11 0" />
@@ -67,14 +66,8 @@ const Hero = () => {
           </div>
         </div>
 
+        {/* Floating shop cards + carousel dots, anchored to the photo's left edge */}
         <div className="hero-visual">
-          <div className="visual-circle"></div>
-
-          <div className="bag-card">
-            <Monogram className="bag-monogram" />
-            <span className="bag-name">ABAY <em>GEBEYA</em></span>
-          </div>
-
           <div className="float-card fc-1">
             <span className="fc-tile"><img src="/images/fc-sneaker.jpg" alt="" onError={hideOnError} />👟</span>
             <div className="fc-info">
