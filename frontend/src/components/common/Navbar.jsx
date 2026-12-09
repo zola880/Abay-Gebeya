@@ -1,5 +1,5 @@
 // frontend/src/components/common/Navbar.jsx
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
@@ -39,6 +39,14 @@ const Navbar = () => {
   const [search, setSearch] = useState('');
   const [bizOpen, setBizOpen] = useState(false);
   const [userOpen, setUserOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const submitSearch = (e) => {
     e.preventDefault();
@@ -51,7 +59,7 @@ const Navbar = () => {
     user?.role === 'delivery_employee' ? '/dashboard/courier' : '/orders';
 
   return (
-    <header className="navbar">
+    <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="navbar-container">
         <Link to="/" className="navbar-brand">
           <Monogram className="brand-mark" />
@@ -96,6 +104,8 @@ const Navbar = () => {
           <button className="loc-pill" title="ABAY GEBEYA serves Bahir Dar city only">
             <span className="loc-pin"><IconPin /></span> Bahir Dar <span className="chev"><IconChevron /></span>
           </button>
+
+          <span className="nav-divider" aria-hidden="true"></span>
 
           <button className="icon-btn" title="Wishlist (coming soon)"><IconHeart /></button>
 

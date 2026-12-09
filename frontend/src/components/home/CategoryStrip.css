@@ -24,19 +24,48 @@
 .category-header h3 { font-size: clamp(1.35rem, 1.7vw, 1.75rem); }
 .category-header p { font-size: var(--fs-xs); color: var(--color-text-muted); }
 
-.category-grid { display: flex; align-items: stretch; flex: 1; justify-content: space-between; }
+/* ---- Infinite horizontal scroller ---- */
+.category-scroll-wrap { position: relative; flex: 1; min-width: 0; }
+
+/* soft white fades at both ends */
+.category-scroll-wrap::before,
+.category-scroll-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 42px;
+  z-index: 2;
+  pointer-events: none;
+}
+.category-scroll-wrap::before { left: 0; background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0) 100%); }
+.category-scroll-wrap::after { right: 0; background: linear-gradient(270deg, #fff 0%, rgba(255, 255, 255, 0) 100%); }
+
+.category-scroll {
+  overflow-x: auto;
+  cursor: grab;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.category-scroll::-webkit-scrollbar { display: none; }
+.category-scroll.dragging { cursor: grabbing; }
+
+.category-grid { display: flex; width: max-content; }
 
 .category-card {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 0.55rem; padding: 0.4rem 1rem; border-radius: var(--radius-lg);
-  transition: all var(--transition-base); flex: 1; min-width: 0;
+  gap: 0.55rem;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-lg);
+  transition: transform var(--transition-base), background var(--transition-base);
+  flex: 0 0 auto;
+  width: clamp(150px, 10.5vw, 200px);
+  user-select: none;
 }
 
 .category-card + .category-card { border-left: 1px solid rgba(26, 26, 26, 0.07); }
 .category-card:hover { background: var(--color-bg-primary); transform: translateY(-3px); }
 
-/* Invisible tile: the photo's background melts into the white card,
-   leaving a floating product cut-out with a soft shadow (reference look) */
+/* Floating product cut-out tile */
 .cat-tile {
   position: relative;
   width: 96px; height: 96px;
@@ -54,6 +83,7 @@
   filter: drop-shadow(0 12px 14px rgba(30, 24, 10, 0.28));
   z-index: 2;
   transition: transform var(--transition-base);
+  pointer-events: none;
 }
 
 .category-card:hover .cat-tile img { transform: scale(1.08); }
@@ -65,9 +95,6 @@
   z-index: 1;
 }
 
-.tile-more { background: transparent; color: var(--color-text-primary); }
-.tile-more svg { width: 32px; height: 32px; }
-
 .cat-name {
   font-size: 0.84rem;
   font-weight: 600;
@@ -76,12 +103,42 @@
   line-height: 1.35;
 }
 
+/* ---- Edge arrow buttons ---- */
+.scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--color-bg-white);
+  color: var(--color-accent-gold-hover);
+  box-shadow: 0 8px 20px rgba(30, 24, 10, 0.18);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: all var(--transition-fast);
+}
+
+.scroll-btn:hover { background: var(--color-accent-gold); color: #fff; }
+.scroll-btn.prev { left: -8px; }
+.scroll-btn.next { right: -8px; }
+
+/* ---- Pinned "More Categories" tile ---- */
+.more-card {
+  flex: 0 0 auto;
+  width: clamp(150px, 10.5vw, 200px);
+  border-left: 1px solid rgba(26, 26, 26, 0.08);
+  margin-left: clamp(0.6rem, 1vw, 1.2rem);
+}
+
+.tile-more { background: transparent; color: var(--color-text-primary); }
+.tile-more svg { width: 32px; height: 32px; }
 .more-card .cat-name { color: var(--color-text-secondary); }
 
 @media (max-width: 1000px) {
-  .category-strip { flex-direction: column; align-items: flex-start; }
+  .category-strip { flex-direction: column; align-items: stretch; }
   .category-header { border-right: none; padding-right: 0; border-bottom: 1px solid rgba(26, 26, 26, 0.08); padding-bottom: var(--spacing-md); width: 100%; }
-  .category-grid { flex-wrap: wrap; justify-content: flex-start; gap: var(--spacing-md); }
-  .category-card + .category-card { border-left: none; }
-  .category-card { flex: 0 0 30%; }
+  .more-card { display: none; }
+  .scroll-btn { display: none; }
 }
