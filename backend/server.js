@@ -9,6 +9,7 @@ const { createServer } = require('http');
 dotenv.config();
 const connectDB = require('./config/db');
 const ApiError = require('./utils/apiError');
+const { initSocket } = require('./sockets');
 
 const authRoutes = require('./routes/authRoutes');
 const shopRoutes = require('./routes/shopRoutes');
@@ -21,6 +22,9 @@ const deliveryRoutes = require('./routes/deliveryRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
 const expenseRoutes = require('./routes/expenseRoutes');
 const reportRoutes = require('./routes/reportRoutes');
+const aiRoutes = require('./routes/aiRoutes');
+const wishlistRoutes = require('./routes/wishlistRoutes');
+const notificationRoutes = require('./routes/notificationRoutes');
 
 const app = express();
 const httpServer = createServer(app);
@@ -52,6 +56,9 @@ app.use('/api/deliveries', deliveryRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/expenses', expenseRoutes);
 app.use('/api/reports', reportRoutes);
+app.use('/api/ai', aiRoutes);
+app.use('/api/wishlist', wishlistRoutes);
+app.use('/api/notifications', notificationRoutes);
 
 app.use((req, res, next) => {
   next(new ApiError(`Can't find ${req.originalUrl} on this server!`, 404));
@@ -72,6 +79,9 @@ app.use((err, req, res, next) => {
     ...(process.env.NODE_ENV === 'development' && { stack: err.stack })
   });
 });
+
+// Real-time layer (Socket.IO)
+initSocket(httpServer);
 
 const PORT = process.env.PORT || 5000;
 httpServer.listen(PORT, () => {

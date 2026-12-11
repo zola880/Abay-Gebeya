@@ -1,18 +1,19 @@
 // frontend/src/components/home/CategoryStrip.jsx
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import categoryService from '../../services/categoryService';
 import './CategoryStrip.css';
 
 const GridIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-    <rect x="4" y="4" width="6.5" height="6.5" rx="1.6" />
-    <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" />
-    <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" />
-    <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" />
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+    <rect x="3.5" y="3.5" width="7" height="7" rx="2.2" />
+    <rect x="13.5" y="3.5" width="7" height="7" rx="2.2" />
+    <rect x="3.5" y="13.5" width="7" height="7" rx="2.2" />
+    <rect x="13.5" y="13.5" width="7" height="7" rx="2.2" />
   </svg>
 );
 
+// Transparent PNG cut-outs give the exact mockup look; JPGs on white also work (multiply blend).
 const CATEGORY_IMG = {
   'fashion-apparel': '/images/cat-fashion.jpg',
   'electronics': '/images/cat-electronics.jpg',
@@ -25,127 +26,77 @@ const CATEGORY_IMG = {
   'automotive': '/images/cat-auto.jpg',
 };
 
-const hideOnError = (e) => { e.target.style.display = 'none'; };
+const MAX_VISIBLE = 6; // the mockup shows 6 categories + "More Categories"
+
+const hideOnError = (e) => { e.currentTarget.style.display = 'none'; };
 
 const CategoryStrip = () => {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
-  const scrollRef = useRef(null);
-  const stateRef = useRef({ paused: false, dragging: false, startX: 0, startLeft: 0 });
+  const [error, setError] = useState(false);
 
   useEffect(() => {
-    const fetchCategories = async () => {
+    let alive = true;
+    (async () => {
       try {
         const data = await categoryService.getCategories();
-        setCategories(data.data.categories);
+        if (alive) setCategories(data?.data?.categories || []);
       } catch (err) {
         console.error('Failed to load categories:', err);
+        if (alive) setError(true);
       } finally {
-        setLoading(false);
+        if (alive) setLoading(false);
       }
-    };
-    fetchCategories();
+    })();
+    return () => { alive = false; };
   }, []);
 
-  // Infinite seamless auto-scroll (duplicated list, wrap at half width)
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el || categories.length === 0) return;
-
-    let raf;
-    const step = () => {
-      const st = stateRef.current;
-      if (!st.paused && !st.dragging) {
-        el.scrollLeft += 0.5;
-        const half = el.scrollWidth / 2;
-        if (half > 0 && el.scrollLeft >= half - 1) el.scrollLeft -= half;
-      }
-      raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [categories]);
-
-  const setPaused = (p) => { stateRef.current.paused = p; };
-
-  // Drag-to-scroll with mouse
-  const onPointerDown = (e) => {
-    const el = scrollRef.current;
-    stateRef.current.dragging = true;
-    stateRef.current.startX = e.clientX;
-    stateRef.current.startLeft = el.scrollLeft;
-    el.classList.add('dragging');
-  };
-  const onPointerMove = (e) => {
-    const st = stateRef.current;
-    if (!st.dragging) return;
-    scrollRef.current.scrollLeft = st.startLeft - (e.clientX - st.startX);
-  };
-  const endDrag = () => {
-    stateRef.current.dragging = false;
-    scrollRef.current?.classList.remove('dragging');
-  };
-
-  const nudge = (dir) => scrollRef.current?.scrollBy({ left: dir * 340, behavior: 'smooth' });
-
-  const loop = [...categories, ...categories];
+  const visible = categories.slice(0, MAX_VISIBLE);
 
   return (
     <div className="category-wrap">
       <div className="container">
-        <section className="category-strip">
+        <section className="category-strip" aria-labelledby="cat-heading">
           <div className="category-header">
             <span className="cat-grid-icon"><GridIcon /></span>
             <div>
-              <h3>Shop by Category</h3>
+              <h3 id="cat-heading">Shop by Category</h3>
               <p>Find what you need</p>
             </div>
           </div>
 
-          <div className="category-scroll-wrap">
-            <button className="scroll-btn prev" onClick={() => nudge(-1)} aria-label="Scroll categories left">‹</button>
+          <div className="category-row">
+            {loading &&
+              Array.from({ length: MAX_VISIBLE }, (_, i) => (
+                <div key={i} className="category-card skeleton" aria-hidden="true">
+                  <span className="cat-tile" />
+                  <span className="sk-line" />
+                </div>
+              ))}
 
-            <div
-              className="category-scroll"
-              ref={scrollRef}
-              onMouseEnter={() => setPaused(true)}
-              onMouseLeave={() => { setPaused(false); endDrag(); }}
-              onPointerDown={onPointerDown}
-              onPointerMove={onPointerMove}
-              onPointerUp={endDrag}
-              onPointerLeave={endDrag}
-            >
-              <div className="category-grid">
-                {loading ? (
-                  <p className="text-muted" style={{ padding: '1rem' }}>Loading categories...</p>
-                ) : (
-                  loop.map((cat, i) => (
-                    <Link
-                      to={`/shop?category=${cat._id}`}
-                      key={`${cat._id}-${i}`}
-                      className="category-card"
-                      draggable={false}
-                    >
-                      <span className="cat-tile">
-                        <i className="tile-fb">{cat.icon || '📦'}</i>
-                        {CATEGORY_IMG[cat.slug] && (
-                          <img src={CATEGORY_IMG[cat.slug]} alt={cat.name} onError={hideOnError} draggable={false} />
-                        )}
-                      </span>
-                      <span className="cat-name">{cat.name}</span>
-                    </Link>
-                  ))
-                )}
-              </div>
-            </div>
+            {!loading && (error || visible.length === 0) && (
+              <p className="cat-empty">
+                {error ? 'Categories could not be loaded. Refresh the page to try again.' : 'No categories yet.'}
+              </p>
+            )}
 
-            <button className="scroll-btn next" onClick={() => nudge(1)} aria-label="Scroll categories right">›</button>
+            {!loading && visible.map((cat) => (
+              <Link key={cat._id} to={`/shop?category=${cat._id}`} className="category-card">
+                <span className="cat-tile">
+                  <i className="tile-fb" aria-hidden="true">{cat.icon || '📦'}</i>
+                  {CATEGORY_IMG[cat.slug] && (
+                    <img src={CATEGORY_IMG[cat.slug]} alt="" onError={hideOnError} loading="lazy" />
+                  )}
+                </span>
+                <span className="cat-name">{cat.name}</span>
+              </Link>
+            ))}
+
+            <Link to="/shop" className="category-card more-card">
+              <span className="cat-tile tile-more"><GridIcon /></span>
+              <span className="cat-name">More<br />Categories <span aria-hidden="true">→</span></span>
+            </Link>
           </div>
-
-          <Link to="/shop" className="category-card more-card" draggable={false}>
-            <span className="cat-tile tile-more"><GridIcon /></span>
-            <span className="cat-name">More Categories →</span>
-          </Link>
         </section>
       </div>
     </div>

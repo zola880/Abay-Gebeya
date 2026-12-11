@@ -1,28 +1,49 @@
 /* frontend/src/components/home/RecommendedProducts.css */
 .recommended-section {
-  padding: var(--spacing-2xl) 0 0;
+  padding: clamp(2.5rem, 4vw, 4rem) 0 clamp(3rem, 4.5vw, 4.5rem);
   background: var(--color-bg-primary);
 }
 
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-bottom: var(--spacing-xl);
+.rec-head {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem;
+  margin-bottom: clamp(1.4rem, 2vw, 2rem);
 }
-
-.section-header h2 { font-size: clamp(1.9rem, 2.6vw, 2.6rem); }
-
-.view-all {
-  color: var(--color-text-primary);
+.rec-head h2 {
+  font-family: var(--font-serif);
   font-weight: 600;
-  font-size: var(--fs-sm);
+  font-size: clamp(1.9rem, 2.2vw, 2.4rem);
+  line-height: 1.1;
 }
+.rec-head p { margin-top: 0.4rem; font-size: clamp(0.95rem, 0.95vw, 1.05rem); color: var(--color-text-secondary); }
 
-.view-all:hover { color: var(--color-accent-gold-hover); }
+.rec-view-all {
+  display: inline-flex; gap: 0.4rem; flex-shrink: 0;
+  font-weight: 600; font-size: clamp(0.88rem, 0.85vw, 1rem);
+  color: var(--color-text-primary);
+}
+.rec-view-all:hover { color: var(--color-accent-gold-hover); }
 
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: var(--spacing-lg);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 1.4vw, 1.6rem);
 }
+
+/* loading placeholders shaped like product cards */
+.rec-skeleton {
+  display: flex; flex-direction: column; gap: 0.6rem;
+  background: #fff; border-radius: 14px; padding: 0.75rem;
+}
+.rec-skeleton .sk-img { aspect-ratio: 1 / 1; border-radius: 10px; }
+.rec-skeleton .sk-line { height: 12px; border-radius: 6px; width: 80%; }
+.rec-skeleton .sk-line.short { width: 45%; }
+.rec-skeleton > span {
+  background: linear-gradient(90deg, #F1EADF 0%, #FAF6EF 50%, #F1EADF 100%);
+  background-size: 200% 100%;
+  animation: recShimmer 1.3s linear infinite;
+}
+@keyframes recShimmer { to { background-position: -200% 0; } }
+
+@media (max-width: 1100px) { .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .rec-skeleton > span { animation: none; } }

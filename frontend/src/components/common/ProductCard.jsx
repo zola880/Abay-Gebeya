@@ -1,15 +1,27 @@
 // frontend/src/components/common/ProductCard.jsx
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
+import { useWishlist } from '../../context/WishlistContext';
+import { useAuth } from '../../context/AuthContext';
 import './ProductCard.css';
 
 const ProductCard = ({ product }) => {
   const { addToCart } = useCart();
+  const { has, toggle } = useWishlist();
+  const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
 
   const handleAddToCart = (e) => {
-    e.preventDefault();   // stop the Link navigation
+    e.preventDefault();
     e.stopPropagation();
     addToCart(product, 1);
+  };
+
+  const handleWish = async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!isAuthenticated) return navigate('/login');
+    return toggle(product._id);
   };
 
   return (
@@ -20,6 +32,15 @@ const ProductCard = ({ product }) => {
         ) : (
           <div className="img-placeholder">No Image</div>
         )}
+
+        <button
+          className={`wish-btn ${has(product._id) ? 'active' : ''}`}
+          onClick={handleWish}
+          title={has(product._id) ? 'Remove from wishlist' : 'Save to wishlist'}
+        >
+          ♥
+        </button>
+
         {product.stock > 0 && product.stock < 5 && (
           <span className="stock-badge low">Low Stock</span>
         )}

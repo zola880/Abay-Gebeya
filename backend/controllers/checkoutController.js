@@ -4,11 +4,14 @@ const ApiError = require('../utils/apiError');
 const Checkout = require('../models/Checkout');
 const Order = require('../models/Order');
 const Product = require('../models/Product');
+const Shop = require('../models/Shop');
 const { reserveStock } = require('../services/stockService');
+const notificationService = require('../services/notificationService');
 
-// @desc    Create checkout (split cart into orders)
+const shortId = (id) => String(id).substring(0, 8);
+
+// @desc    Create checkout (split cart into independent shop orders)
 // @route   POST /api/checkout
-// @access  Private (Customer)
 exports.createCheckout = asyncHandler(async (req, res, next) => {
   const { cartItems, deliveryAddress, paymentMethod } = req.body;
 
@@ -16,7 +19,6 @@ exports.createCheckout = asyncHandler(async (req, res, next) => {
     return next(new ApiError('Cart is empty', 400));
   }
 
-  // 1. Validate Products & Stock (Fetch fresh data from DB)
   const productIds = cartItems.map((item) => item.product._id);
   const products = await Product.find({ _id: { $in: productIds } }).populate('shop');
 
@@ -24,40 +26,26 @@ exports.createCheckout = asyncHandler(async (req, res, next) => {
     return next(new ApiError('Some products in your cart are no longer available.', 400));
   }
 
-  // Map cart items with fresh DB data
   const validatedItems = cartItems.map((cartItem) => {
     const product = products.find((p) => p._id.toString() === cartItem.product._id);
     if (!product.isAvailable || product.stock < cartItem.quantity) {
       throw new ApiError(`Product "${product.name}" is out of stock.`);
     }
-    return {
-      product: product,
-      quantity: cartItem.quantity,
-      price: product.price, // Use DB price, not frontend price
-      shop: product.shop,
-    };
+    return { product, quantity: cartItem.quantity, price: product.price, shop: product.shop };
   });
 
-  // 2. Reserve Stock (Atomic decrement)
   try {
     await reserveStock(validatedItems);
   } catch (error) {
     return next(error);
   }
 
-  // 3. Group by Shop
   const shopGroups = {};
   let grandTotal = 0;
 
   validatedItems.forEach((item) => {
     const shopId = item.shop._id.toString();
-    if (!shopGroups[shopId]) {
-      shopGroups[shopId] = {
-        shop: item.shop._id,
-        items: [],
-        total: 0,
-      };
-    }
+    if (!shopGroups[shopId]) shopGroups[shopId] = { shop: item.shop._id, items: [], total: 0 };
     shopGroups[shopId].items.push({
       product: item.product._id,
       name: item.product.name,
@@ -69,16 +57,14 @@ exports.createCheckout = asyncHandler(async (req, res, next) => {
     grandTotal += item.price * item.quantity;
   });
 
-  // 4. Create Parent Checkout Record
   const checkout = await Checkout.create({
     customer: req.user.id,
     totalAmount: grandTotal,
     paymentMethod,
-    paymentStatus: paymentMethod === 'cod' ? 'pending' : 'pending', // Chapa will update this later
+    paymentStatus: 'pending',
     deliveryAddress,
   });
 
-  // 5. Create Individual Shop Orders
   const orderIds = [];
   for (const shopId in shopGroups) {
     const group = shopGroups[shopId];
@@ -91,35 +77,40 @@ exports.createCheckout = asyncHandler(async (req, res, next) => {
       orderStatus: 'pending_shop_approval',
     });
     orderIds.push(order._id);
+
+    // Notify the shop owner of the new order (live via socket)
+    const shopDoc = await Shop.findById(group.shop).select('owner name');
+    if (shopDoc) {
+      await notificationService.createNotification(
+        shopDoc.owner,
+        'new_order',
+        'New order received',
+        `You have a new order #${shortId(order._id)} worth ETB ${group.total} from ABAY GEBEYA.`
+      );
+    }
   }
 
-  // 6. Link Orders to Checkout
   checkout.orders = orderIds;
   await checkout.save();
 
   res.status(201).json({
     status: 'success',
-    data: {
-      checkout,
-      message: `Checkout successful. ${orderIds.length} orders created for different shops.`,
-    },
+    data: { checkout, message: `Checkout successful. ${orderIds.length} orders created.` },
   });
 });
 
-// @desc    Get customer's checkouts
+// @desc    Get customer's checkouts with per-order delivery status + OTP (dev channel)
 // @route   GET /api/checkout/my-checkouts
-// @access  Private (Customer)
 exports.getMyCheckouts = asyncHandler(async (req, res, next) => {
   const checkouts = await Checkout.find({ customer: req.user.id })
     .populate({
       path: 'orders',
-      populate: { path: 'shop', select: 'name logo' },
+      populate: [
+        { path: 'shop', select: 'name logo' },
+        { path: 'delivery', select: 'status type fee otpCode otpUsed deliveredAt' },
+      ],
     })
     .sort({ createdAt: -1 });
 
-  res.status(200).json({
-    status: 'success',
-    results: checkouts.length,
-    data: { checkouts },
-  });
+  res.status(200).json({ status: 'success', results: checkouts.length, data: { checkouts } });
 });

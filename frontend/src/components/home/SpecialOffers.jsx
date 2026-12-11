@@ -6,61 +6,62 @@ const OFFERS = [
   {
     tag: 'Limited time',
     title: 'Fashion Week Sale',
-    text: 'Up to 20% off selected styles at Royal Fashion — this week only in Bahir Dar.',
-    cta: 'Shop Fashion',
+    text: 'Up to 20% off selected styles at Royal Fashion, this week only.',
+    cta: 'Shop fashion',
     img: '/images/cat-fashion.jpg',
-    to: '/shop',
+    to: '/shop?search=fashion',
+    tone: 'sand',
   },
   {
-    tag: 'Bundle deal',
+    tag: 'Free delivery',
     title: 'Tech Bundle Days',
     text: 'Free city delivery on electronics orders above ETB 5,000 at Tech World.',
-    cta: 'Shop Electronics',
+    cta: 'Shop electronics',
     img: '/images/cat-electronics.jpg',
-    to: '/shop',
+    to: '/shop?search=electronics',
+    tone: 'dark',
   },
   {
     tag: 'New arrivals',
     title: 'Beauty Glow Kit',
-    text: 'Build your routine: skincare sets and serums now in stock at Beauty Zone.',
-    cta: 'Shop Beauty',
+    text: 'Skincare sets and serums now in stock at Beauty Zone.',
+    cta: 'Shop beauty',
     img: '/images/cat-beauty.jpg',
-    to: '/shop',
+    to: '/shop?search=beauty',
+    tone: 'blush',
   },
 ];
 
-const hideOnError = (e) => { e.target.style.display = 'none'; };
+const hideOnError = (e) => { e.currentTarget.style.display = 'none'; };
 
-const SpecialOffers = () => {
-  return (
-    <section className="offers-section">
-      <div className="container">
-        <div className="offers-head">
-          <div>
-            <h2>Special Offers</h2>
-            <p>Hand-picked deals from Bahir Dar shops this week</p>
-          </div>
-          <Link to="/shop" className="offers-viewall">View All Deals →</Link>
+const SpecialOffers = () => (
+  <section className="offers-section" aria-labelledby="offers-heading">
+    <div className="container">
+      <div className="offers-head">
+        <div>
+          <h2 id="offers-heading">Special Offers</h2>
+          <p>Deals from Bahir Dar shops this week</p>
         </div>
-
-        <div className="offers-grid">
-          {OFFERS.map((offer) => (
-            <Link to={offer.to} key={offer.title} className="offer-card">
-              <div className="offer-media">
-                <img src={offer.img} alt={offer.title} onError={hideOnError} />
-                <span className="offer-tag">{offer.tag}</span>
-              </div>
-              <div className="offer-body">
-                <h3>{offer.title}</h3>
-                <p>{offer.text}</p>
-                <span className="offer-cta">{offer.cta} →</span>
-              </div>
-            </Link>
-          ))}
-        </div>
+        <Link to="/shop" className="offers-viewall">View All Deals <span aria-hidden="true">→</span></Link>
       </div>
-    </section>
-  );
-};
+
+      <div className="offers-grid">
+        {OFFERS.map((offer) => (
+          <Link to={offer.to} key={offer.title} className={`offer-card tone-${offer.tone}`}>
+            <div className="offer-body">
+              <span className="offer-tag">{offer.tag}</span>
+              <h3>{offer.title}</h3>
+              <p>{offer.text}</p>
+              <span className="offer-cta">{offer.cta} <span aria-hidden="true">→</span></span>
+            </div>
+            <div className="offer-media">
+              <img src={offer.img} alt="" onError={hideOnError} loading="lazy" />
+            </div>
+          </Link>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default SpecialOffers;

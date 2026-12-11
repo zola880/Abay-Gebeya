@@ -3,6 +3,9 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
+import { useWishlist } from '../../context/WishlistContext';
+import { useSocket } from '../../context/SocketContext';
+import notificationService from '../../services/notificationService';
 import Monogram from './Monogram';
 import './Navbar.css';
 
@@ -26,6 +29,12 @@ const IconBag = () => (
     <path d="M6 8h12l-1.2 12H7.2L6 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" />
   </svg>
 );
+const IconBell = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8" />
+    <path d="M10.3 21a1.9 1.9 0 0 0 3.4 0" />
+  </svg>
+);
 const IconChevron = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
     <path d="m6 9 6 6 6-6" />
@@ -35,10 +44,16 @@ const IconChevron = () => (
 const Navbar = () => {
   const { cartCount } = useCart();
   const { isAuthenticated, user, logout } = useAuth();
+  const { count: wishCount } = useWishlist();
+  const socket = useSocket();
   const navigate = useNavigate();
+
   const [search, setSearch] = useState('');
   const [bizOpen, setBizOpen] = useState(false);
   const [userOpen, setUserOpen] = useState(false);
+  const [notesOpen, setNotesOpen] = useState(false);
+  const [notes, setNotes] = useState([]);
+  const [unread, setUnread] = useState(0);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -47,6 +62,32 @@ const Navbar = () => {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!isAuthenticated) { setNotes([]); setUnread(0); return; }
+    notificationService
+      .list()
+      .then((d) => { setNotes(d.data.notifications.slice(0, 8)); setUnread(d.data.unread); })
+      .catch(() => {});
+  }, [isAuthenticated]);
+
+  useEffect(() => {
+    if (!socket) return undefined;
+    const onNote = (n) => {
+      setNotes((prev) => [n, ...prev].slice(0, 8));
+      setUnread((u) => u + 1);
+    };
+    socket.on('notification', onNote);
+    return () => socket.off('notification', onNote);
+  }, [socket]);
+
+  const markAll = async () => {
+    try {
+      await notificationService.markAllRead();
+      setUnread(0);
+      setNotes((prev) => prev.map((n) => ({ ...n, isRead: true })));
+    } catch (err) { /* ignore */ }
+  };
 
   const submitSearch = (e) => {
     e.preventDefault();
@@ -107,7 +148,44 @@ const Navbar = () => {
 
           <span className="nav-divider" aria-hidden="true"></span>
 
-          <button className="icon-btn" title="Wishlist (coming soon)"><IconHeart /></button>
+          {isAuthenticated && (
+            <div
+              className="nav-dropdown"
+              onMouseEnter={() => setNotesOpen(true)}
+              onMouseLeave={() => setNotesOpen(false)}
+            >
+              <button className="icon-btn" title="Notifications">
+                <IconBell />
+                {unread > 0 && <span className="bell-badge">{unread}</span>}
+              </button>
+              {notesOpen && (
+                <div className="nav-dropdown-menu right notif-menu">
+                  <div className="notif-head">
+                    <span>Notifications</span>
+                    <button onClick={markAll}>Mark all read</button>
+                  </div>
+                  <div className="notif-list">
+                    {notes.length === 0 ? (
+                      <p className="notif-empty">No notifications yet.</p>
+                    ) : (
+                      notes.map((n) => (
+                        <div key={n._id} className={`notif-item ${n.isRead ? '' : 'unread'}`}>
+                          <span className="notif-title">{n.title}</span>
+                          <span className="notif-msg">{n.message}</span>
+                          <span className="notif-time">{new Date(n.createdAt).toLocaleString()}</span>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          <Link to="/wishlist" className="icon-btn" title="Wishlist">
+            <IconHeart />
+            {wishCount > 0 && <span className="wish-badge">{wishCount}</span>}
+          </Link>
 
           <Link to="/cart" className="icon-btn cart-btn">
             <IconBag />
@@ -131,6 +209,7 @@ const Navbar = () => {
                   </span>
                   <Link to={roleHome}>My Dashboard</Link>
                   <Link to="/orders">My Orders</Link>
+                  <Link to="/wishlist">My Wishlist</Link>
                   {user?.role === 'shop_owner' && (
                     <>
                       <Link to="/dashboard/shop/finance">Finance & Reports</Link>

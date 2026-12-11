@@ -10,6 +10,7 @@ import ShopDetail from './pages/shop/ShopDetail';
 import Stores from './pages/shop/Stores';
 import ProductDetail from './pages/product/ProductDetail';
 import CartPage from './pages/cart/CartPage';
+import Wishlist from './pages/Wishlist';
 import CheckoutPage from './pages/checkout/CheckoutPage';
 import PaymentResult from './pages/checkout/PaymentResult';
 import OrderHistory from './pages/orders/OrderHistory';
@@ -19,6 +20,7 @@ import ShopProducts from './dashboard/shop/ShopProducts';
 import ShopOrders from './dashboard/shop/ShopOrders';
 import ShopDelivery from './dashboard/shop/ShopDelivery';
 import ShopFinance from './dashboard/shop/ShopFinance';
+import ShopAI from './dashboard/shop/ShopAI';
 
 import CourierDashboard from './dashboard/delivery/CourierDashboard';
 
@@ -53,6 +55,7 @@ function App() {
         <Route path="/cart" element={<CartPage />} />
 
         {/* Any logged-in user */}
+        <Route path="/wishlist" element={<ProtectedRoute><Wishlist /></ProtectedRoute>} />
         <Route path="/checkout" element={<ProtectedRoute><CheckoutPage /></ProtectedRoute>} />
         <Route path="/payment/result" element={<ProtectedRoute><PaymentResult /></ProtectedRoute>} />
         <Route path="/orders" element={<ProtectedRoute><OrderHistory /></ProtectedRoute>} />
@@ -63,6 +66,7 @@ function App() {
         <Route path="/dashboard/shop/orders" element={<ProtectedRoute allowedRoles={['shop_owner']}><ShopOrders /></ProtectedRoute>} />
         <Route path="/dashboard/shop/delivery" element={<ProtectedRoute allowedRoles={['shop_owner']}><ShopDelivery /></ProtectedRoute>} />
         <Route path="/dashboard/shop/finance" element={<ProtectedRoute allowedRoles={['shop_owner']}><ShopFinance /></ProtectedRoute>} />
+        <Route path="/dashboard/shop/ai" element={<ProtectedRoute allowedRoles={['shop_owner']}><ShopAI /></ProtectedRoute>} />
 
         {/* Delivery Employee */}
         <Route path="/dashboard/courier" element={<ProtectedRoute allowedRoles={['delivery_employee']}><CourierDashboard /></ProtectedRoute>} />

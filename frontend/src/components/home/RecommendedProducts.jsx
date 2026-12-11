@@ -1,5 +1,6 @@
 // frontend/src/components/home/RecommendedProducts.jsx
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import productService from '../../services/productService';
 import ProductCard from '../common/ProductCard';
 import './RecommendedProducts.css';
@@ -9,39 +10,46 @@ const RecommendedProducts = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchProducts = async () => {
+    let alive = true;
+    (async () => {
       try {
         const data = await productService.getProducts({ limit: 8 });
-        setProducts(data.data.products);
+        if (alive) setProducts(data?.data?.products || []);
       } catch (err) {
-        console.error(err);
+        console.error('Failed to load products:', err);
       } finally {
-        setLoading(false);
+        if (alive) setLoading(false);
       }
-    };
-    fetchProducts();
+    })();
+    return () => { alive = false; };
   }, []);
 
-  // Don't render a dead empty band while the marketplace has no products yet
+  // No empty band while the marketplace has no products yet
   if (!loading && products.length === 0) return null;
 
   return (
-    <section className="recommended-section">
+    <section className="recommended-section" aria-labelledby="rec-heading">
       <div className="container">
-        <div className="section-header">
-          <h2>Recommended for You</h2>
-          <a href="/shop" className="view-all">View All →</a>
+        <div className="rec-head">
+          <div>
+            <h2 id="rec-heading">Recommended for You</h2>
+            <p>Popular picks from shops across Bahir Dar</p>
+          </div>
+          {/* Link instead of <a>: no full page reload */}
+          <Link to="/shop" className="rec-view-all">View All <span aria-hidden="true">→</span></Link>
         </div>
 
-        {loading ? (
-          <p className="text-muted">Loading products...</p>
-        ) : (
-          <div className="products-grid">
-            {products.map((product) => (
-              <ProductCard key={product._id} product={product} />
-            ))}
-          </div>
-        )}
+        <div className="products-grid">
+          {loading
+            ? Array.from({ length: 8 }, (_, i) => (
+                <div key={i} className="rec-skeleton" aria-hidden="true">
+                  <span className="sk-img" />
+                  <span className="sk-line" />
+                  <span className="sk-line short" />
+                </div>
+              ))
+            : products.map((product) => <ProductCard key={product._id} product={product} />)}
+        </div>
       </div>
     </section>
   );
